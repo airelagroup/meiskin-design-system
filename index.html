@@ -1,0 +1,1227 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Design System Meiskin</title>
+  <meta name="description" content="Tokens, tipografia e componentes-base da Meiskin, extraídos das LPs Celléris e do tema da loja.">
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="tokens.css">
+  <style>
+    /* ==============================================================
+       Página de referência. Os componentes .ms-* abaixo são referência
+       de estilo: o app constrói as próprias versões a partir dos tokens.
+       ============================================================== */
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+      scroll-padding-top: 4.5rem;
+      scrollbar-color: var(--ms-palette-cocoa-10) var(--ms-color-surface);
+    }
+
+    body {
+      margin: 0;
+      background: var(--ms-color-surface);
+      color: var(--ms-color-ink);
+      font-family: var(--ms-font-sans);
+      font-size: var(--ms-text-base);
+      line-height: var(--ms-leading-body);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::selection { background: var(--ms-palette-cocoa); color: var(--ms-palette-porcelain); }
+    .ms-on-dark ::selection { background: var(--ms-palette-porcelain); color: var(--ms-palette-cocoa); }
+
+    :focus-visible {
+      outline: 2px solid var(--ms-color-focus);
+      outline-offset: 3px;
+    }
+
+    img { display: block; max-width: 100%; height: auto; }
+
+    a {
+      color: inherit;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.2em;
+    }
+
+    h1, h2, h3, p, figure { margin: 0; }
+
+    .container {
+      width: 100%;
+      max-width: 75rem;
+      margin-inline: auto;
+      padding-inline: var(--ms-gutter);
+    }
+
+    /* ---------- Topo fixo ---------- */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgb(250 244 240 / 0.94);
+      border-bottom: var(--ms-hairline) solid var(--ms-color-border);
+    }
+    .topbar__inner {
+      display: flex;
+      align-items: center;
+      gap: var(--ms-space-8);
+      min-height: 3.5rem;
+    }
+    .topbar__logo { flex: none; width: 6.5rem; height: auto; }
+    .topbar__nav {
+      display: flex;
+      gap: var(--ms-space-6);
+      overflow-x: auto;
+      scrollbar-width: none;
+      font-size: var(--ms-text-sm);
+      font-weight: var(--ms-font-weight-medium);
+      white-space: nowrap;
+    }
+    @media (max-width: 759px) {
+      .topbar__nav { mask-image: linear-gradient(to right, #000 85%, transparent); }
+      .topbar__inner { gap: var(--ms-space-5); }
+    }
+    .topbar__nav::-webkit-scrollbar { display: none; }
+    .topbar__nav a { text-decoration: none; padding-block: var(--ms-space-4); }
+    .topbar__nav a:hover { text-decoration: underline; }
+
+    /* ---------- Abertura ---------- */
+    .intro {
+      display: grid;
+      gap: var(--ms-space-10);
+      padding-block: var(--ms-space-12) var(--ms-space-16);
+    }
+    .intro__copy { display: grid; gap: var(--ms-space-6); align-content: center; }
+    .intro__title {
+      font-family: var(--ms-font-sans);
+      font-weight: var(--ms-font-weight-regular);
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      line-height: var(--ms-leading-editorial);
+      letter-spacing: var(--ms-tracking-tight);
+      text-wrap: balance;
+    }
+    .intro__title em {
+      font-family: var(--ms-font-serif);
+      font-style: italic;
+      letter-spacing: var(--ms-tracking-em);
+    }
+    .intro__lead {
+      max-width: 34rem;
+      font-size: var(--ms-text-md);
+      color: var(--ms-color-ink-muted);
+    }
+    .intro__actions { display: flex; flex-wrap: wrap; gap: var(--ms-space-3); }
+    .intro__source { font-size: var(--ms-text-sm); color: var(--ms-color-ink-muted); }
+
+    .intro__visual {
+      position: relative;
+      align-self: start;
+      max-width: 26rem;
+      width: 100%;
+      justify-self: end;
+    }
+    .intro__photo {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      object-position: 50% 30%;
+      border-radius: var(--ms-radius-md);
+    }
+    .intro__notice {
+      position: absolute;
+      left: var(--ms-space-4);
+      right: var(--ms-space-4);
+      bottom: var(--ms-space-4);
+    }
+
+    @media (min-width: 880px) {
+      .intro { grid-template-columns: 1.1fr 0.9fr; align-items: center; padding-block: var(--ms-space-16) var(--ms-space-20); }
+      .intro__notice { left: calc(var(--ms-space-8) * -1); right: auto; bottom: var(--ms-space-8); }
+    }
+
+    /* ---------- Seções ---------- */
+    .section {
+      padding-block: var(--ms-space-16);
+      border-top: var(--ms-hairline) solid var(--ms-color-border);
+    }
+    .section__head { display: grid; gap: var(--ms-space-3); margin-bottom: var(--ms-space-10); max-width: 40rem; }
+    .section__title {
+      font-family: var(--ms-font-serif);
+      font-weight: var(--ms-font-weight-regular);
+      font-size: var(--ms-text-h3);
+      line-height: var(--ms-leading-heading);
+      letter-spacing: var(--ms-tracking-heading);
+    }
+    .section__lead { color: var(--ms-color-ink-muted); font-size: var(--ms-text-md); }
+    .subhead {
+      margin: var(--ms-space-12) 0 var(--ms-space-5);
+      font-family: var(--ms-font-serif);
+      font-weight: var(--ms-font-weight-regular);
+      font-size: var(--ms-text-h5);
+      letter-spacing: var(--ms-tracking-heading);
+      line-height: var(--ms-leading-heading);
+    }
+    .subhead:first-of-type { margin-top: 0; }
+    .note { font-size: var(--ms-text-sm); color: var(--ms-color-ink-muted); max-width: var(--ms-measure); }
+
+    code, .mono {
+      font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+      font-size: 0.8125em;
+    }
+    code { padding: 0.1em 0.35em; border-radius: 0.25rem; background: var(--ms-color-tint); }
+
+    /* ---------- Paleta ---------- */
+    .strip {
+      display: flex;
+      height: 4.5rem;
+      border-radius: var(--ms-radius-md);
+      overflow: hidden;
+      border: var(--ms-hairline) solid var(--ms-color-border);
+    }
+    .strip span {
+      display: flex;
+      align-items: flex-end;
+      padding: var(--ms-space-2) var(--ms-space-3);
+      font-size: var(--ms-text-xs);
+      font-weight: var(--ms-font-weight-medium);
+      white-space: nowrap;
+      overflow: hidden;
+    }
+    .strip-caption { margin-top: var(--ms-space-3); }
+
+    .swatches {
+      display: grid;
+      gap: var(--ms-space-1) var(--ms-space-10);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    @media (min-width: 760px) { .swatches { grid-template-columns: 1fr 1fr; } }
+    .swatch {
+      display: grid;
+      grid-template-columns: 3.75rem 1fr;
+      gap: var(--ms-space-4);
+      align-items: center;
+      padding-block: var(--ms-space-3);
+      border-bottom: var(--ms-hairline) solid var(--ms-color-border);
+    }
+    .swatch__chip {
+      width: 3.75rem;
+      height: 3.75rem;
+      border-radius: var(--ms-radius-sm);
+      box-shadow: inset 0 0 0 1px rgb(50 30 30 / 0.1);
+    }
+    .swatch__name {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: var(--ms-space-1) var(--ms-space-3);
+      font-weight: var(--ms-font-weight-medium);
+      font-size: var(--ms-text-md);
+    }
+    .swatch__hex { font-weight: var(--ms-font-weight-regular); color: var(--ms-color-ink-muted); text-transform: lowercase; }
+    .swatch__role { font-size: var(--ms-text-sm); color: var(--ms-color-ink-muted); line-height: var(--ms-leading-ui); margin-top: 0.15rem; }
+    .swatch__token { font-size: var(--ms-text-xs); color: var(--ms-color-ink-muted); margin-top: 0.2rem; }
+
+    /* ---------- Papéis ---------- */
+    .roles { width: 100%; border-collapse: collapse; font-size: var(--ms-text-sm); }
+    .roles th, .roles td { text-align: left; padding: var(--ms-space-3) var(--ms-space-3) var(--ms-space-3) 0; vertical-align: middle; }
+    .roles thead th { font-weight: var(--ms-font-weight-medium); color: var(--ms-color-ink-muted); border-bottom: var(--ms-hairline) solid var(--ms-color-border-strong); }
+    .roles tbody tr + tr td { border-top: var(--ms-hairline) solid var(--ms-color-border); }
+    .roles__value { display: inline-flex; align-items: center; gap: var(--ms-space-2); }
+    .roles__dot { width: 1.25rem; height: 1.25rem; border-radius: var(--ms-radius-xs); box-shadow: inset 0 0 0 1px rgb(50 30 30 / 0.14); flex: none; }
+    .roles-wrap { overflow-x: auto; }
+    .roles td:first-child { font-weight: var(--ms-font-weight-medium); }
+
+    /* ---------- Tipografia ---------- */
+    .pair { display: grid; gap: var(--ms-space-4); margin-bottom: var(--ms-space-12); }
+    @media (min-width: 760px) { .pair { grid-template-columns: 1fr 1fr; } }
+    .pair__item {
+      display: grid;
+      gap: var(--ms-space-3);
+      padding: var(--ms-space-6);
+      border-radius: var(--ms-radius-md);
+      background: var(--ms-color-surface-raised);
+    }
+    .pair__glyph { font-size: clamp(4rem, 9vw, 6rem); line-height: 1; }
+    .pair__item--sans .pair__glyph { font-family: var(--ms-font-sans); letter-spacing: var(--ms-tracking-tight); }
+    .pair__item--serif .pair__glyph { font-family: var(--ms-font-serif); letter-spacing: var(--ms-tracking-heading); }
+    .pair__item--serif .pair__glyph em { font-style: italic; letter-spacing: var(--ms-tracking-em); }
+    .pair__name { font-size: var(--ms-text-md); font-weight: var(--ms-font-weight-medium); }
+    .pair__use { font-size: var(--ms-text-sm); color: var(--ms-color-ink-muted); }
+    .font-status { display: inline-flex; gap: var(--ms-space-2); align-items: center; font-size: var(--ms-text-sm); }
+    .font-status[data-state="ok"] { color: var(--ms-palette-sale-green); }
+    .font-status[data-state="fail"] { color: var(--ms-palette-terracotta); }
+
+    .scale { display: grid; margin: 0; padding: 0; list-style: none; }
+    .scale__row {
+      display: grid;
+      gap: var(--ms-space-2) var(--ms-space-8);
+      padding-block: var(--ms-space-5);
+      border-bottom: var(--ms-hairline) solid var(--ms-color-border);
+      min-width: 0;
+    }
+    @media (min-width: 760px) { .scale__row { grid-template-columns: 13rem 1fr; align-items: baseline; } }
+    .scale__meta { display: grid; gap: 0.15rem; font-size: var(--ms-text-xs); color: var(--ms-color-ink-muted); }
+    .scale__meta strong { font-size: var(--ms-text-sm); font-weight: var(--ms-font-weight-medium); color: var(--ms-color-ink); }
+    .scale__sample { min-width: 0; overflow-wrap: anywhere; }
+
+    .t-statement { font-family: var(--ms-font-serif); font-size: var(--ms-text-statement); line-height: var(--ms-leading-statement); letter-spacing: var(--ms-tracking-tight); }
+    .t-statement em { position: relative; font-style: normal; white-space: nowrap; }
+    .t-statement em::after {
+      content: "";
+      position: absolute;
+      inset-inline: 0;
+      bottom: 0.02em;
+      height: 0.045em;
+      min-height: 2px;
+      background: var(--ms-color-accent);
+    }
+    .t-h2 { font-family: var(--ms-font-serif); font-size: var(--ms-text-h2); line-height: var(--ms-leading-heading); letter-spacing: var(--ms-tracking-heading); }
+    .t-h4 { font-family: var(--ms-font-serif); font-size: var(--ms-text-h4); line-height: var(--ms-leading-heading); letter-spacing: var(--ms-tracking-heading); }
+    .t-xl { font-family: var(--ms-font-serif); font-size: var(--ms-text-xl); line-height: 1.1; }
+    .t-price { font-size: var(--ms-text-xl); letter-spacing: -0.05em; color: var(--ms-color-promo); line-height: 1.3; }
+    .t-price small { font-size: var(--ms-text-lg); letter-spacing: -0.02em; }
+    .t-body { font-size: var(--ms-text-base); line-height: var(--ms-leading-body); max-width: var(--ms-measure); }
+    .t-label { font-size: var(--ms-text-sm); font-weight: var(--ms-font-weight-medium); }
+
+    /* ---------- Espaço ---------- */
+    .spaces { display: grid; gap: var(--ms-space-2); margin: 0; padding: 0; list-style: none; }
+    .space-row { display: grid; grid-template-columns: 7.5rem 1fr; gap: var(--ms-space-4); align-items: center; font-size: var(--ms-text-xs); color: var(--ms-color-ink-muted); }
+    .space-row strong { color: var(--ms-color-ink); font-weight: var(--ms-font-weight-medium); font-size: var(--ms-text-sm); }
+    .space-bar { height: 0.75rem; background: var(--ms-palette-terracotta); border-radius: 2px; }
+
+    /* ---------- Raios e sombras ---------- */
+    .shapes { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); gap: var(--ms-space-6) var(--ms-space-4); }
+    .shape-item { display: grid; align-content: start; gap: var(--ms-space-2); font-size: var(--ms-text-xs); color: var(--ms-color-ink-muted); }
+    .shape-item strong { color: var(--ms-color-ink); font-size: var(--ms-text-sm); font-weight: var(--ms-font-weight-medium); }
+    .shape-demo { height: 5rem; background: var(--ms-palette-linen); border: var(--ms-hairline) solid var(--ms-palette-cocoa-10-linen); }
+
+    .shadows { display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: var(--ms-space-8) var(--ms-space-6); }
+    .shadow-item { display: grid; align-content: start; gap: var(--ms-space-3); font-size: var(--ms-text-xs); color: var(--ms-color-ink-muted); }
+    .shadow-item strong { color: var(--ms-color-ink); font-size: var(--ms-text-sm); font-weight: var(--ms-font-weight-medium); }
+    .shadow-demo { height: 6rem; border-radius: var(--ms-radius-md); background: var(--ms-palette-white); }
+    .shadow-demo--video {
+      background: var(--ms-palette-cocoa);
+    }
+    .shadow-stage {
+      display: block;
+      padding: var(--ms-space-4);
+      border-radius: var(--ms-radius-md);
+      background: url("assets/specimen/live-frame-eyelift.jpg") 50% 35% / cover;
+    }
+
+    /* ---------- Movimento ---------- */
+    .motion { display: grid; gap: 0; margin: 0 0 var(--ms-space-6); padding: 0; list-style: none; }
+    .motion__row {
+      display: grid;
+      gap: var(--ms-space-2) var(--ms-space-6);
+      padding-block: var(--ms-space-4);
+      border-bottom: var(--ms-hairline) solid var(--ms-color-border);
+    }
+    @media (min-width: 760px) { .motion__row { grid-template-columns: 15rem 1fr; align-items: center; } }
+    .motion__meta { display: grid; gap: 0.15rem; font-size: var(--ms-text-xs); color: var(--ms-color-ink-muted); }
+    .motion__meta strong { color: var(--ms-color-ink); font-size: var(--ms-text-sm); font-weight: var(--ms-font-weight-medium); }
+    .motion__track {
+      position: relative;
+      height: 1.25rem;
+      container-type: inline-size;
+      border-radius: var(--ms-radius-pill);
+      background: var(--ms-color-tint);
+    }
+    .motion__dot {
+      position: absolute;
+      top: 0.125rem;
+      left: 0.125rem;
+      width: 1rem;
+      height: 1rem;
+      border-radius: var(--ms-radius-round);
+      background: var(--ms-palette-cocoa);
+    }
+    .motion.is-playing .motion__dot {
+      animation: ms-travel var(--ms-duration-4) var(--_ease) both;
+    }
+    @keyframes ms-travel {
+      to { transform: translateX(calc(100cqi - 1.25rem)); }
+    }
+    .durations { display: flex; flex-wrap: wrap; gap: var(--ms-space-2) var(--ms-space-6); margin: var(--ms-space-6) 0 0; padding: 0; list-style: none; font-size: var(--ms-text-sm); }
+    .durations li strong { font-weight: var(--ms-font-weight-medium); }
+
+    /* ---------- Grade de componentes ---------- */
+    .demo { display: grid; gap: var(--ms-space-4); align-content: start; }
+    .demo-row { display: flex; flex-wrap: wrap; gap: var(--ms-space-3); align-items: center; }
+    .panel {
+      padding: var(--ms-space-8) var(--ms-space-6);
+      border-radius: var(--ms-radius-md);
+      background: var(--ms-color-surface-raised);
+    }
+    .panel.ms-on-dark { background: var(--ms-color-surface); color: var(--ms-color-ink); }
+    .panel--terracotta {
+      --ms-color-ink: var(--ms-palette-porcelain);
+      background: var(--ms-palette-terracotta);
+      color: var(--ms-palette-porcelain);
+    }
+    .panels { display: grid; gap: var(--ms-space-4); }
+    @media (min-width: 760px) { .panels--2 { grid-template-columns: 1fr 1fr; } .panels--3 { grid-template-columns: repeat(3, 1fr); } }
+    .panel__label { margin-bottom: var(--ms-space-5); font-size: var(--ms-text-xs); color: var(--ms-color-ink-muted); }
+    .panel--terracotta .panel__label { color: rgb(250 244 240 / 0.8); }
+
+    /* ==============================================================
+       Componentes de referência
+       ============================================================== */
+
+    /* Rótulo editorial entre fios (.ltco-eyebrow) */
+    .ms-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--ms-space-3);
+      margin: 0;
+      font-family: var(--ms-font-sans);
+      font-size: var(--ms-text-base);
+      font-weight: var(--ms-font-weight-regular);
+      line-height: var(--ms-leading-ui);
+      letter-spacing: var(--ms-tracking-label);
+      color: var(--ms-color-ink);
+      opacity: 0.7;
+    }
+    .ms-eyebrow::before,
+    .ms-eyebrow--centered::after {
+      content: "";
+      width: 1.5rem;
+      height: 1px;
+      background: currentColor;
+    }
+
+    /* Título editorial: sans regular + palavra em Playfair itálico */
+    .ms-editorial {
+      margin: 0;
+      font-family: var(--ms-font-sans);
+      font-weight: var(--ms-font-weight-regular);
+      font-size: var(--ms-text-editorial);
+      line-height: var(--ms-leading-editorial);
+      letter-spacing: var(--ms-tracking-tight);
+      text-wrap: balance;
+      padding-bottom: 0.06em;
+      color: var(--ms-color-ink);
+    }
+    .ms-editorial em {
+      font-family: var(--ms-font-serif);
+      font-style: italic;
+      font-weight: var(--ms-font-weight-regular);
+      letter-spacing: var(--ms-tracking-em);
+    }
+    .ms-editorial-block { display: grid; gap: var(--ms-space-4); justify-items: start; }
+    .ms-editorial-block--centered { justify-items: center; text-align: center; }
+
+    /* Botão */
+    .ms-button {
+      --_bg: var(--ms-color-button);
+      --_fg: var(--ms-color-on-button);
+      --_border: transparent;
+      --_sweep: rgb(255 255 255 / 0.12);
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--ms-space-3);
+      min-height: 3rem;
+      padding: 0.875rem 2.5rem;
+      border: 1px solid var(--_border);
+      border-radius: var(--ms-radius-button);
+      background: var(--_bg);
+      color: var(--_fg);
+      font-family: var(--ms-font-sans);
+      font-size: var(--ms-text-base);
+      font-weight: var(--ms-font-weight-regular);
+      line-height: 1;
+      text-decoration: none;
+      white-space: nowrap;
+      overflow: hidden;
+      isolation: isolate;
+      cursor: pointer;
+      transition: transform var(--ms-duration-1) var(--ms-ease-out), opacity var(--ms-duration-1) var(--ms-ease-standard);
+    }
+    .ms-button::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: var(--_sweep);
+      clip-path: polygon(10px 0, 40px 0, 30px 100%, 0 100%);
+      transform: translateX(-40px);
+      transition: transform 550ms var(--ms-ease-sweep);
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .ms-button:hover::after { transform: translateX(100%); }
+    }
+    .ms-button:active { transform: translateY(1px) scale(0.99); }
+    .ms-button:focus-visible { outline-color: var(--ms-color-focus); }
+    .ms-button[disabled], .ms-button[aria-disabled="true"] { opacity: 0.45; cursor: not-allowed; }
+    .ms-button[disabled]::after { display: none; }
+
+    .ms-button--secondary {
+      --_bg: transparent;
+      --_fg: var(--ms-color-ink);
+      --_border: var(--ms-color-border-strong);
+      --_sweep: rgb(50 30 30 / 0.08);
+    }
+    .ms-on-dark .ms-button { --_sweep: rgb(50 30 30 / 0.1); }
+    .ms-on-dark .ms-button--secondary { --_sweep: rgb(250 244 240 / 0.1); }
+    .ms-button--on-accent {
+      --_bg: var(--ms-palette-porcelain);
+      --_fg: var(--ms-palette-terracotta);
+      --_sweep: rgb(179 74 46 / 0.1);
+    }
+    .ms-button--sm { min-height: 2.25rem; padding: 0.625rem 1.25rem; font-size: var(--ms-text-xs); }
+
+    /* Tag de produto (canto vivo, caixa alta) */
+    .ms-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.375rem;
+      border-radius: var(--ms-radius-none);
+      background: var(--ms-color-tint-strong);
+      color: var(--ms-color-ink);
+      font-family: var(--ms-font-sans);
+      font-size: var(--ms-text-2xs);
+      font-weight: var(--ms-font-weight-semibold);
+      line-height: 1.2;
+      text-transform: uppercase;
+    }
+    .ms-tag--plain { background: var(--ms-palette-white); color: var(--ms-palette-cocoa); }
+    .ms-tag--sale { background: var(--ms-color-sale); color: var(--ms-color-on-sale); }
+    .ms-tag--campaign { background: var(--ms-palette-campaign-black); color: var(--ms-palette-white); }
+
+    /* Pílula (selo de oferta, fita do kit) */
+    .ms-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--ms-space-1);
+      padding: 0.25rem 0.625rem;
+      border-radius: var(--ms-radius-pill);
+      background: var(--ms-color-tint-strong);
+      color: var(--ms-color-ink);
+      font-family: var(--ms-font-sans);
+      font-size: var(--ms-text-xs);
+      font-weight: var(--ms-font-weight-medium);
+      line-height: 1.2;
+    }
+    .ms-pill--promo { background: var(--ms-palette-ember); color: var(--ms-palette-cocoa-deep); }
+    .ms-pill--sale { background: var(--ms-color-sale); color: var(--ms-color-on-sale); }
+    .ms-pill--ink { background: var(--ms-color-button); color: var(--ms-color-on-button); }
+    .ms-pill--caps { text-transform: uppercase; letter-spacing: var(--ms-tracking-caps); font-weight: var(--ms-font-weight-semibold); }
+
+    /* Letreiro */
+    .ms-marquee {
+      --_gap: 5rem;
+      overflow: hidden;
+      padding-block: clamp(1.5rem, 4vw, 3.75rem);
+      background: var(--ms-color-surface-alt);
+      color: var(--ms-color-ink);
+      -webkit-user-select: none;
+      user-select: none;
+    }
+    .ms-marquee__track {
+      display: flex;
+      width: max-content;
+      animation: ms-marquee var(--_duration, 40s) linear infinite;
+      will-change: transform;
+    }
+    .ms-marquee--start-to-end .ms-marquee__track { animation-direction: reverse; }
+    .ms-marquee__group {
+      display: flex;
+      flex: none;
+      align-items: center;
+      gap: var(--_gap);
+      padding-inline-end: var(--_gap);
+    }
+    .ms-marquee__text {
+      font-family: var(--ms-font-serif);
+      font-size: clamp(1.75rem, 3vw, 2.75rem);
+      font-weight: var(--ms-font-weight-regular);
+      line-height: 1.2;
+      letter-spacing: var(--ms-tracking-heading);
+      white-space: nowrap;
+    }
+    .ms-marquee__media {
+      flex: none;
+      width: auto;
+      height: 0.8em;
+      font-size: clamp(1.25rem, 3.5vw, 3.15rem);
+      object-fit: contain;
+    }
+    .ms-marquee--campaign {
+      --_gap: clamp(2.5rem, 7vw, 6.25rem);
+      background: var(--ms-color-surface);
+    }
+    .ms-marquee--campaign .ms-marquee__text {
+      font-family: var(--ms-font-sans);
+      font-size: clamp(1.25rem, 3.5vw, 3.15rem);
+      letter-spacing: var(--ms-tracking-normal);
+      text-transform: uppercase;
+    }
+    @keyframes ms-marquee {
+      to { transform: translateX(-50%); }
+    }
+
+    /* Aviso de compra */
+    .ms-purchase {
+      --_dwell: 6s;
+      position: relative;
+      display: grid;
+      grid-template-columns: 3.5rem minmax(0, 1fr);
+      gap: var(--ms-space-4);
+      align-items: center;
+      width: min(100%, 22rem);
+      padding: var(--ms-space-3) var(--ms-space-5) var(--ms-space-3) var(--ms-space-3);
+      border-radius: var(--ms-radius-md);
+      background: var(--ms-color-surface);
+      color: var(--ms-color-ink);
+      box-shadow: var(--ms-shadow-md);
+      overflow: hidden;
+    }
+    .ms-purchase--on-video { box-shadow: var(--ms-shadow-on-video); }
+    .ms-purchase__thumb {
+      width: 3.5rem;
+      height: auto;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      border-radius: var(--ms-radius-xs);
+      background: var(--ms-palette-white);
+    }
+    .ms-purchase__title {
+      font-family: var(--ms-font-sans);
+      font-size: var(--ms-text-lg);
+      font-weight: var(--ms-font-weight-regular);
+      line-height: 1.15;
+      letter-spacing: var(--ms-tracking-tight);
+    }
+    .ms-purchase__name { font-weight: var(--ms-font-weight-medium); }
+    .ms-purchase__title em {
+      font-family: var(--ms-font-serif);
+      font-style: italic;
+      letter-spacing: var(--ms-tracking-em);
+    }
+    .ms-purchase__product {
+      margin-top: 0.3rem;
+      font-size: var(--ms-text-base);
+      line-height: 1.3;
+      color: var(--ms-color-ink-muted);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .ms-purchase__timer {
+      position: absolute;
+      inset-inline: 0;
+      bottom: 0;
+      height: 2px;
+      background: var(--ms-color-accent);
+      transform-origin: left center;
+    }
+    .ms-purchase.is-entering { animation: ms-purchase-in var(--ms-duration-3) var(--ms-ease-out) both; }
+    .ms-purchase.is-entering .ms-purchase__timer { animation: ms-purchase-timer var(--_dwell) linear both; }
+    .ms-purchase.is-leaving { animation: ms-purchase-out var(--ms-duration-2) var(--ms-ease-in) both; }
+    @keyframes ms-purchase-in {
+      from { opacity: 0; transform: translateY(-1rem) scale(0.98); }
+    }
+    @keyframes ms-purchase-out {
+      to { opacity: 0; transform: translateY(-0.5rem); }
+    }
+    @keyframes ms-purchase-timer {
+      from { transform: scaleX(1); }
+      to { transform: scaleX(0); }
+    }
+
+    /* Quadro de live (prévia na escala do celular de quem assiste) */
+    .frames { display: grid; gap: var(--ms-space-8); justify-items: center; }
+    @media (min-width: 760px) { .frames { grid-template-columns: 1fr 1fr; } }
+    .frame-wrap { display: grid; gap: var(--ms-space-3); width: 100%; max-width: 22.5rem; }
+    .frame {
+      position: relative;
+      aspect-ratio: 9 / 16;
+      border-radius: var(--ms-radius-md);
+      overflow: hidden;
+      background: var(--ms-palette-cocoa-deep);
+    }
+    .frame__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+    .frame__notice { position: absolute; top: 11%; left: 0; right: 0; display: flex; justify-content: center; padding-inline: var(--ms-space-4); }
+    .frame__marquee { position: absolute; left: 0; right: 0; top: 62%; }
+    .frame__marquee .ms-marquee { padding-block: var(--ms-space-3); }
+    .frame__marquee .ms-marquee__text { font-size: 1.25rem; }
+    .frame__marquee .ms-marquee__media { font-size: 1.25rem; }
+    .frame__marquee .ms-marquee { --_gap: 1.75rem; }
+    .frame-wrap figcaption { font-size: var(--ms-text-sm); color: var(--ms-color-ink-muted); }
+
+    .standalone { display: grid; gap: var(--ms-space-4); margin-bottom: var(--ms-space-12); }
+    @media (min-width: 760px) { .standalone { grid-template-columns: 1fr 1fr; } }
+    .standalone .panel { display: grid; justify-items: center; align-content: center; min-height: 11rem; }
+    .standalone .panel--frost { background: var(--ms-palette-linen); }
+
+    .anatomy { margin: var(--ms-space-8) 0 0; padding: 0; list-style: none; display: grid; gap: var(--ms-space-2); font-size: var(--ms-text-sm); max-width: var(--ms-measure); }
+    .anatomy li { display: grid; grid-template-columns: 6.5rem 1fr; gap: var(--ms-space-4); padding-block: var(--ms-space-2); border-bottom: var(--ms-hairline) solid var(--ms-color-border); }
+    .anatomy li strong { font-weight: var(--ms-font-weight-medium); }
+
+    .footer { padding-block: var(--ms-space-12); border-top: var(--ms-hairline) solid var(--ms-color-border); font-size: var(--ms-text-sm); color: var(--ms-color-ink-muted); }
+    .footer p + p { margin-top: var(--ms-space-2); }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ms-marquee__track { animation: none; }
+      .ms-purchase.is-entering, .ms-purchase.is-leaving, .ms-purchase.is-entering .ms-purchase__timer { animation: none; }
+      .motion.is-playing .motion__dot { animation: none; transform: translateX(calc(100cqi - 1.25rem)); }
+      .ms-button, .ms-button::after { transition: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="container topbar__inner">
+      <img class="topbar__logo" src="assets/logo-meiskin-black.svg" alt="Meiskin" width="552" height="113">
+      <nav class="topbar__nav" aria-label="Seções">
+        <a href="#cores">Cores</a>
+        <a href="#tipografia">Tipografia</a>
+        <a href="#espaco">Espaço</a>
+        <a href="#forma">Forma</a>
+        <a href="#movimento">Movimento</a>
+        <a href="#componentes">Componentes</a>
+        <a href="#aviso">Aviso de compra</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="container intro" aria-labelledby="titulo">
+      <div class="intro__copy">
+        <h1 class="intro__title" id="titulo">Design System <em>Meiskin</em></h1>
+        <p class="intro__lead">Cores, tipos, medidas e componentes tirados das LPs Celléris e do tema da loja. Vale para o overlay das lives, o painel, LPs, tema e e-mails.</p>
+        <div class="intro__actions">
+          <a class="ms-button" href="DESIGN.md">Ler o DESIGN.md</a>
+          <a class="ms-button ms-button--secondary" href="tokens.css">Ver tokens.css</a>
+        </div>
+        <p class="intro__source">Fonte: meiskin.com (LPs Eyelift, Glow, Rejuvenesce, Combo e coleção Black Friday) e tema Shopify, novembro de 2026.</p>
+      </div>
+      <div class="intro__visual">
+        <img class="intro__photo" src="assets/specimen/live-frame-eyelift.jpg" alt="Modelo aplicando o roll-on Celléris Eyelift abaixo do olho" width="600" height="1075">
+        <div class="intro__notice ms-on-dark">
+          <article class="ms-purchase ms-purchase--on-video" aria-label="Exemplo de aviso de compra">
+            <img class="ms-purchase__thumb" src="assets/specimen/product-eyelift.jpg" alt="" width="320" height="400">
+            <div>
+              <p class="ms-purchase__title"><span class="ms-purchase__name">Mariana</span> <em>comprou</em></p>
+              <p class="ms-purchase__product">Celléris Eyelift - Leve 2º pela metade</p>
+            </div>
+            <span class="ms-purchase__timer" aria-hidden="true"></span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CORES ===================== -->
+    <section class="section" id="cores" aria-labelledby="cores-titulo">
+      <div class="container">
+        <div class="section__head">
+          <h2 class="section__title" id="cores-titulo">Paleta</h2>
+          <p class="section__lead">Terrosa e quente: cacau no texto, porcelana no fundo, terracota e brasa como acento. Nenhuma cor inventada; os neutros derivados são misturas das cores do tema.</p>
+        </div>
+
+        <div class="strip" role="img" aria-label="Fundo das 19 faixas da LP Eyelift: porcelana 7, branco 5, cacau 4, linho 2, terracota 1">
+          <span style="flex: 7; background: var(--ms-palette-porcelain);">Porcelana 7</span>
+          <span style="flex: 5; background: var(--ms-palette-white);">Branco 5</span>
+          <span style="flex: 4; background: var(--ms-palette-cocoa); color: var(--ms-palette-porcelain);">Cacau 4</span>
+          <span style="flex: 2; background: var(--ms-palette-linen);">Linho 2</span>
+          <span style="flex: 1; background: var(--ms-palette-terracotta); color: var(--ms-palette-porcelain);">1</span>
+        </div>
+        <p class="note strip-caption">Cor de fundo das 19 faixas da LP Eyelift (anúncio, topo, seções e rodapé), contadas no site em 16/11/2026. A terracota aparece uma vez por página, e é por isso que pesa.</p>
+
+        <h3 class="subhead" style="margin-top: var(--ms-space-12);">Base</h3>
+        <ul class="swatches">
+          <li class="swatch"><span class="swatch__chip" style="background:#321e1e"></span><div><p class="swatch__name">Cacau <span class="swatch__hex">#321e1e</span></p><p class="swatch__role">Texto, botão primário, seções escuras. 14.4:1 sobre porcelana.</p><p class="swatch__token mono">--ms-palette-cocoa</p></div></li>
+          <li class="swatch"><span class="swatch__chip" style="background:#faf4f0"></span><div><p class="swatch__name">Porcelana <span class="swatch__hex">#faf4f0</span></p><p class="swatch__role">Fundo padrão das LPs. Texto e botão sobre cacau.</p><p class="swatch__token mono">--ms-palette-porcelain</p></div></li>
+          <li class="swatch"><span class="swatch__chip" style="background:#ffffff"></span><div><p class="swatch__name">Branco <span class="swatch__hex">#ffffff</span></p><p class="swatch__role">Seções e cartões; texto do botão primário.</p><p class="swatch__token mono">--ms-palette-white</p></div></li>
+          <li class="swatch"><span class="swatch__chip" style="background:#edddd0"></span><div><p class="swatch__name">Linho <span class="swatch__hex">#edddd0</span></p><p class="swatch__role">Faixa do letreiro e seção de fórmula. Cacau sobre linho 11.8:1.</p><p class="swatch__token mono">--ms-palette-linen</p></div></li>
+          <li class="swatch"><span class="swatch__chip" style="background:#f1e4d3"></span><div><p class="swatch__name">Areia <span class="swatch__hex">#f1e4d3</span></p><p class="swatch__role">Seções da home.</p><p class="swatch__token mono">--ms-palette-sand</p></div></li>
+          <li class="swatch"><span class="swatch__chip" style="background:#230f0f"></span><div><p class="swatch__name">Cacau profundo <span class="swatch__hex">#230f0f</span></p><p class="swatch__role">Campo de formulário e superfície funda no escuro.</p><p class="swatch__token mono">--ms-palette-cocoa-deep</p></div></li>
+        </ul>
+
+        <h3 class="subhead">Acento</h3>
+        <ul class="swatches">
+          <li class="swatch"><span class="swatch__chip" style="background:#b34a2e"></span><div><p class="swatch__name">Terracota <span class="swatch__hex">#b34a2e</span></p><p class="swatch__role">Seção de promessa, kit em destaque, acento sobre claro. Porcelana sobre ela 4.9:1.</p><p class="swatch__token mono">--ms-palette-terracotta</p></div></li>
+          <li class="swatch"><span class="swatch__chip" style="background:#9c3f27"></span><div><p class="swatch__name">Terracota queimada <span class="swatch__hex">#9c3f27</span></p><p class="swatch__role">Superfície e campo dentro da terracota. Porcelana 6.1:1.</p><p class="swatch__token mono">--ms-palette-terracotta-deep</p></div></li>
+          <li class="swatch"><span class="swatch__chip" style="background:#d96340"></span><div><p class="swatch__name">Brasa <span class="swatch__hex">#d96340</span></p><p class="swatch__role">Preço promocional, anéis, acento sobre cacau (4.3:1). Sobre porcelana só em texto grande (3.3:1).</p><p class="swatch__token mono">--ms-palette-ember</p></div></li>
+          <li class="swatch"><span class="swatch__chip" style="background:#52572e"></span><div><p class="swatch__name">Oliva <span class="swatch__hex">#52572e</span></p><p class="swatch__role">Seções da home. Branco sobre oliva 7.6:1.</p><p class="swatch__token mono">--ms-palette-olive</p></div></li>
+        </ul>
+
+        <h3 class="subhead">Funcional</h3>
+        <ul class="swatches">
+          <li class="swatch"><span class="swatch__chip" style="background:#049049"></span><div><p class="swatch__name">Verde oferta <span class="swatch__hex">#049049</span></p><p class="swatch__role">Selo "% OFF" e "Mais vendido". Branco sobre ele 4.1:1.</p><p class="swatch__token mono">--ms-palette-sale-green</p></div></li>
+          <li class="swatch"><span class="swatch__chip" style="background:#000000"></span><div><p class="swatch__name">Preto campanha <span class="swatch__hex">#000000</span></p><p class="swatch__role">Só na Black Friday: letreiro e selo da campanha.</p><p class="swatch__token mono">--ms-palette-campaign-black</p></div></li>
+        </ul>
+
+        <h3 class="subhead">Neutros derivados</h3>
+        <ul class="swatches">
+          <li class="swatch"><span class="swatch__chip" style="background:#6e5e5d"></span><div><p class="swatch__name">Cacau 70 <span class="swatch__hex">#6e5e5d</span></p><p class="swatch__role">Cacau a 70% sobre porcelana. Texto secundário, 5.6:1.</p><p class="swatch__token mono">--ms-palette-cocoa-70</p></div></li>
+          <li class="swatch"><span class="swatch__chip" style="background:#e6dfdb"></span><div><p class="swatch__name">Cacau 10 <span class="swatch__hex">#e6dfdb</span></p><p class="swatch__role">Cacau a 10% sobre porcelana. Borda e divisória (a mesma conta do tema).</p><p class="swatch__token mono">--ms-palette-cocoa-10</p></div></li>
+          <li class="swatch"><span class="swatch__chip" style="background:#beb4b1"></span><div><p class="swatch__name">Porcelana 70 <span class="swatch__hex">#beb4b1</span></p><p class="swatch__role">Porcelana a 70% sobre cacau. Texto secundário no escuro, 7.7:1.</p><p class="swatch__token mono">--ms-palette-porcelain-70</p></div></li>
+          <li class="swatch"><span class="swatch__chip" style="background:#463333"></span><div><p class="swatch__name">Porcelana 10 <span class="swatch__hex">#463333</span></p><p class="swatch__role">Porcelana a 10% sobre cacau. Borda no escuro.</p><p class="swatch__token mono">--ms-palette-porcelain-10</p></div></li>
+        </ul>
+
+        <h3 class="subhead">Papéis de cor</h3>
+        <p class="note" style="margin-bottom: var(--ms-space-5);">Use o papel, nunca o hex. A classe <code>.ms-on-dark</code> (ou <code>data-ms-theme="dark"</code>) troca os valores para fundo escuro e para o overlay sobre vídeo.</p>
+        <div class="roles-wrap">
+          <table class="roles">
+            <thead><tr><th scope="col">Papel</th><th scope="col">Token</th><th scope="col">Claro</th><th scope="col">Escuro / vídeo</th></tr></thead>
+            <tbody>
+              <tr><td>Fundo</td><td class="mono">--ms-color-surface</td><td><span class="roles__value"><span class="roles__dot" style="background:#faf4f0"></span>porcelana</span></td><td><span class="roles__value"><span class="roles__dot" style="background:#321e1e"></span>cacau</span></td></tr>
+              <tr><td>Cartão</td><td class="mono">--ms-color-surface-raised</td><td><span class="roles__value"><span class="roles__dot" style="background:#ffffff"></span>branco</span></td><td><span class="roles__value"><span class="roles__dot" style="background:#402d2d"></span>porcelana 7% sobre cacau</span></td></tr>
+              <tr><td>Fundo alternativo</td><td class="mono">--ms-color-surface-alt</td><td><span class="roles__value"><span class="roles__dot" style="background:#edddd0"></span>linho</span></td><td><span class="roles__value"><span class="roles__dot" style="background:#230f0f"></span>cacau profundo</span></td></tr>
+              <tr><td>Texto</td><td class="mono">--ms-color-ink</td><td><span class="roles__value"><span class="roles__dot" style="background:#321e1e"></span>cacau</span></td><td><span class="roles__value"><span class="roles__dot" style="background:#faf4f0"></span>porcelana</span></td></tr>
+              <tr><td>Texto secundário</td><td class="mono">--ms-color-ink-muted</td><td><span class="roles__value"><span class="roles__dot" style="background:#6e5e5d"></span>cacau 70</span></td><td><span class="roles__value"><span class="roles__dot" style="background:#beb4b1"></span>porcelana 70</span></td></tr>
+              <tr><td>Acento</td><td class="mono">--ms-color-accent</td><td><span class="roles__value"><span class="roles__dot" style="background:#b34a2e"></span>terracota</span></td><td><span class="roles__value"><span class="roles__dot" style="background:#d96340"></span>brasa</span></td></tr>
+              <tr><td>Sobre o acento</td><td class="mono">--ms-color-on-accent</td><td><span class="roles__value"><span class="roles__dot" style="background:#faf4f0"></span>porcelana</span></td><td><span class="roles__value"><span class="roles__dot" style="background:#230f0f"></span>cacau profundo</span></td></tr>
+              <tr><td>Preço promocional</td><td class="mono">--ms-color-promo</td><td><span class="roles__value"><span class="roles__dot" style="background:#d96340"></span>brasa</span></td><td><span class="roles__value"><span class="roles__dot" style="background:#d96340"></span>brasa</span></td></tr>
+              <tr><td>Oferta</td><td class="mono">--ms-color-sale</td><td><span class="roles__value"><span class="roles__dot" style="background:#049049"></span>verde oferta</span></td><td><span class="roles__value"><span class="roles__dot" style="background:#049049"></span>verde oferta</span></td></tr>
+              <tr><td>Borda</td><td class="mono">--ms-color-border</td><td><span class="roles__value"><span class="roles__dot" style="background:#e6dfdb"></span>cacau 10</span></td><td><span class="roles__value"><span class="roles__dot" style="background:#463333"></span>porcelana 10</span></td></tr>
+              <tr><td>Botão</td><td class="mono">--ms-color-button</td><td><span class="roles__value"><span class="roles__dot" style="background:#321e1e"></span>cacau, texto branco</span></td><td><span class="roles__value"><span class="roles__dot" style="background:#faf4f0"></span>porcelana, texto cacau</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== TIPOGRAFIA ===================== -->
+    <section class="section" id="tipografia" aria-labelledby="tipo-titulo">
+      <div class="container">
+        <div class="section__head">
+          <h2 class="section__title" id="tipo-titulo">Tipografia</h2>
+          <p class="section__lead">Instrument Sans para quase tudo. Playfair Display nos títulos e no itálico da palavra que importa.</p>
+          <p class="font-status" id="font-status" data-state="pending">Conferindo as fontes locais...</p>
+        </div>
+
+        <div class="pair">
+          <div class="pair__item pair__item--sans">
+            <p class="pair__glyph">Aa</p>
+            <p class="pair__name">Instrument Sans</p>
+            <p class="pair__use">400, 400 itálico, 500 e 600. Corpo, rótulos, botões, preços, tags e o título editorial.</p>
+          </div>
+          <div class="pair__item pair__item--serif">
+            <p class="pair__glyph">Aa <em>Aa</em></p>
+            <p class="pair__name">Playfair Display</p>
+            <p class="pair__use">400 e 400 itálico. Títulos de seção, letreiro das LPs e a palavra em destaque.</p>
+          </div>
+        </div>
+
+        <ul class="scale">
+          <li class="scale__row">
+            <div class="scale__meta"><strong>Statement</strong><span class="mono">--ms-text-statement</span><span>Playfair 400 · 36 a 84px · 1.08</span></div>
+            <p class="scale__sample t-statement">Menos <em>olheiras</em>.</p>
+          </li>
+          <li class="scale__row">
+            <div class="scale__meta"><strong>H2</strong><span class="mono">--ms-text-h2</span><span>Playfair 400 · 36 a 68px · -0.05em</span></div>
+            <p class="scale__sample t-h2">O que muda no seu olhar</p>
+          </li>
+          <li class="scale__row">
+            <div class="scale__meta"><strong>Editorial</strong><span class="mono">--ms-text-editorial</span><span>Instrument Sans 400 + Playfair itálico · 32 a 52px</span></div>
+            <p class="scale__sample ms-editorial">Seu olhar mudou <em>aos poucos</em>.</p>
+          </li>
+          <li class="scale__row">
+            <div class="scale__meta"><strong>H4</strong><span class="mono">--ms-text-h4</span><span>Playfair 400 · 25 a 43px</span></div>
+            <p class="scale__sample t-h4">Desinchaço imediato</p>
+          </li>
+          <li class="scale__row">
+            <div class="scale__meta"><strong>XL</strong><span class="mono">--ms-text-xl</span><span>26px · rótulo de kit, preço</span></div>
+            <p class="scale__sample"><span class="t-xl">2 frascos</span> &nbsp; <span class="t-price">R$ 202,02 <small>no pix</small></span></p>
+          </li>
+          <li class="scale__row">
+            <div class="scale__meta"><strong>Base</strong><span class="mono">--ms-text-base</span><span>Instrument Sans 400 · 14px · 1.5</span></div>
+            <p class="scale__sample t-body">A região dos olhos tem a pele mais fina do rosto e é a primeira a entregar cansaço. Olheiras ficam mais marcadas, a bolsa aparece logo cedo e as linhas começam a aparecer até na maquiagem.</p>
+          </li>
+          <li class="scale__row">
+            <div class="scale__meta"><strong>SM</strong><span class="mono">--ms-text-sm</span><span>Instrument Sans 500 · 12px</span></div>
+            <p class="scale__sample t-label">Frete grátis a partir de R$ 299</p>
+          </li>
+          <li class="scale__row">
+            <div class="scale__meta"><strong>2XS</strong><span class="mono">--ms-text-2xs</span><span>Instrument Sans 600 · 10px · caixa alta</span></div>
+            <p class="scale__sample"><span class="ms-tag">Anti-olheiras</span></p>
+          </li>
+        </ul>
+        <p class="note" style="margin-top: var(--ms-space-5);">Os títulos usam a escala fluida do tema (clamp entre 375 e 1920px) multiplicada pelo fator 0.9 configurado na loja.</p>
+      </div>
+    </section>
+
+    <!-- ===================== ESPAÇO ===================== -->
+    <section class="section" id="espaco" aria-labelledby="espaco-titulo">
+      <div class="container">
+        <div class="section__head">
+          <h2 class="section__title" id="espaco-titulo">Espaço</h2>
+          <p class="section__lead">Base de 4px, em rem. Respiro generoso entre seções; grupos internos apertados.</p>
+        </div>
+        <ul class="spaces">
+          <li class="space-row"><span><strong>space-1</strong> 4px</span><span class="space-bar" style="width: var(--ms-space-1)"></span></li>
+          <li class="space-row"><span><strong>space-2</strong> 8px</span><span class="space-bar" style="width: var(--ms-space-2)"></span></li>
+          <li class="space-row"><span><strong>space-3</strong> 12px</span><span class="space-bar" style="width: var(--ms-space-3)"></span></li>
+          <li class="space-row"><span><strong>space-4</strong> 16px</span><span class="space-bar" style="width: var(--ms-space-4)"></span></li>
+          <li class="space-row"><span><strong>space-5</strong> 20px</span><span class="space-bar" style="width: var(--ms-space-5)"></span></li>
+          <li class="space-row"><span><strong>space-6</strong> 24px</span><span class="space-bar" style="width: var(--ms-space-6)"></span></li>
+          <li class="space-row"><span><strong>space-8</strong> 32px</span><span class="space-bar" style="width: var(--ms-space-8)"></span></li>
+          <li class="space-row"><span><strong>space-10</strong> 40px</span><span class="space-bar" style="width: var(--ms-space-10)"></span></li>
+          <li class="space-row"><span><strong>space-12</strong> 48px</span><span class="space-bar" style="width: var(--ms-space-12)"></span></li>
+          <li class="space-row"><span><strong>space-16</strong> 64px</span><span class="space-bar" style="width: var(--ms-space-16)"></span></li>
+          <li class="space-row"><span><strong>space-20</strong> 80px</span><span class="space-bar" style="width: var(--ms-space-20)"></span></li>
+          <li class="space-row"><span><strong>space-24</strong> 96px</span><span class="space-bar" style="width: var(--ms-space-24)"></span></li>
+        </ul>
+        <p class="note" style="margin-top: var(--ms-space-5);"><code>--ms-gutter</code> 20, 32 e 48px; <code>--ms-section-space</code> 40, 56 e 72px (mobile, 1000px, 1400px), iguais ao tema.</p>
+      </div>
+    </section>
+
+    <!-- ===================== FORMA ===================== -->
+    <section class="section" id="forma" aria-labelledby="forma-titulo">
+      <div class="container">
+        <div class="section__head">
+          <h2 class="section__title" id="forma-titulo">Raios e sombras</h2>
+          <p class="section__lead">Tudo arredondado, nada pontudo, exceto a tag de produto. Profundidade quase sempre vem de troca de cor de fundo, não de sombra.</p>
+        </div>
+
+        <div class="shapes">
+          <div class="shape-item"><span class="shape-demo" style="border-radius: var(--ms-radius-none)"></span><strong>none · 0</strong>Tag de produto</div>
+          <div class="shape-item"><span class="shape-demo" style="border-radius: var(--ms-radius-xs)"></span><strong>xs · 8px</strong>Miniatura</div>
+          <div class="shape-item"><span class="shape-demo" style="border-radius: var(--ms-radius-sm)"></span><strong>sm · 12px</strong>Aviso, linha interna</div>
+          <div class="shape-item"><span class="shape-demo" style="border-radius: var(--ms-radius-md)"></span><strong>md · 16px</strong>Cartão, mídia, aviso de compra</div>
+          <div class="shape-item"><span class="shape-demo" style="border-radius: var(--ms-radius-lg)"></span><strong>lg · 20px</strong>Cartão de kit</div>
+          <div class="shape-item"><span class="shape-demo" style="border-radius: var(--ms-radius-button)"></span><strong>button · 30px</strong>Botão e campo</div>
+          <div class="shape-item"><span class="shape-demo" style="border-radius: var(--ms-radius-pill); height: 2.5rem; margin-block: 1.25rem;"></span><strong>pill · 999px</strong>Pílula, chip</div>
+        </div>
+
+        <h3 class="subhead" style="margin-top: var(--ms-space-16);">Sombras</h3>
+        <div class="shadows">
+          <div class="shadow-item"><span class="shadow-demo" style="box-shadow: var(--ms-shadow-xs)"></span><strong>shadow-xs</strong>Linha de tabela, controle</div>
+          <div class="shadow-item"><span class="shadow-demo" style="box-shadow: var(--ms-shadow-sm)"></span><strong>shadow-sm</strong>Botão flutuante</div>
+          <div class="shadow-item"><span class="shadow-demo" style="box-shadow: var(--ms-shadow-md)"></span><strong>shadow-md</strong>Cartão sobre porcelana</div>
+          <div class="shadow-item"><span class="shadow-demo" style="box-shadow: var(--ms-shadow-lg); background: var(--ms-palette-cocoa);"></span><strong>shadow-lg</strong>Kit em destaque (cacau)</div>
+          <div class="shadow-item"><span class="shadow-stage"><span class="shadow-demo shadow-demo--video" style="display:block; box-shadow: var(--ms-shadow-on-video)"></span></span><strong>shadow-on-video</strong>Aviso sobre o vídeo</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== MOVIMENTO ===================== -->
+    <section class="section" id="movimento" aria-labelledby="mov-titulo">
+      <div class="container">
+        <div class="section__head">
+          <h2 class="section__title" id="mov-titulo">Movimento</h2>
+          <p class="section__lead">Uma curva manda em tudo: começa rápido e pousa devagar. No overlay, só transform e opacity.</p>
+        </div>
+        <ul class="motion" id="motion">
+          <li class="motion__row"><div class="motion__meta"><strong>ease-out</strong><span class="mono">cubic-bezier(.16, 1, .3, 1)</span><span>Entradas e revelações. A assinatura.</span></div><div class="motion__track"><span class="motion__dot" style="--_ease: var(--ms-ease-out)"></span></div></li>
+          <li class="motion__row"><div class="motion__meta"><strong>ease-in</strong><span class="mono">cubic-bezier(.7, 0, .84, 0)</span><span>Saídas. Espelho do ease-out.</span></div><div class="motion__track"><span class="motion__dot" style="--_ease: var(--ms-ease-in)"></span></div></li>
+          <li class="motion__row"><div class="motion__meta"><strong>ease-standard</strong><span class="mono">cubic-bezier(.4, 0, .2, 1)</span><span>Troca de estado simples.</span></div><div class="motion__track"><span class="motion__dot" style="--_ease: var(--ms-ease-standard)"></span></div></li>
+          <li class="motion__row"><div class="motion__meta"><strong>ease-spring</strong><span class="mono">cubic-bezier(.34, 1.56, .64, 1)</span><span>Micro-hover com leve sobra.</span></div><div class="motion__track"><span class="motion__dot" style="--_ease: var(--ms-ease-spring)"></span></div></li>
+          <li class="motion__row"><div class="motion__meta"><strong>linear</strong><span class="mono">90px/s</span><span>Letreiro, timer do aviso.</span></div><div class="motion__track"><span class="motion__dot" style="--_ease: linear"></span></div></li>
+        </ul>
+        <button class="ms-button ms-button--secondary ms-button--sm" type="button" data-play="motion">Reproduzir curvas</button>
+        <ul class="durations">
+          <li><strong>duration-1</strong> 200ms hover</li>
+          <li><strong>duration-2</strong> 400ms estado, saída</li>
+          <li><strong>duration-3</strong> 600ms entrada do aviso</li>
+          <li><strong>duration-4</strong> 800ms revelação de bloco</li>
+          <li><strong>duration-5</strong> 1100ms título grande</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===================== COMPONENTES ===================== -->
+    <section class="section" id="componentes" aria-labelledby="comp-titulo">
+      <div class="container">
+        <div class="section__head">
+          <h2 class="section__title" id="comp-titulo">Componentes-base</h2>
+          <p class="section__lead">Referência de estilo. Cada projeto monta a sua versão a partir dos tokens.</p>
+        </div>
+
+        <h3 class="subhead">Rótulo editorial e título</h3>
+        <div class="panels panels--2">
+          <div class="panel">
+            <p class="panel__label">Alinhado à esquerda: um fio antes</p>
+            <div class="ms-editorial-block">
+              <p class="ms-eyebrow">O começo</p>
+              <h4 class="ms-editorial">Seu olhar mudou <em>aos poucos</em>.</h4>
+            </div>
+          </div>
+          <div class="panel ms-on-dark">
+            <p class="panel__label">Centralizado, sobre cacau: fio dos dois lados</p>
+            <div class="ms-editorial-block ms-editorial-block--centered">
+              <p class="ms-eyebrow ms-eyebrow--centered">Prova visual</p>
+              <h4 class="ms-editorial">O resultado aparece <em>no olhar</em></h4>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="subhead">Botões</h3>
+        <div class="panels panels--3">
+          <div class="panel demo">
+            <p class="panel__label">Sobre claro</p>
+            <div class="demo-row"><button class="ms-button" type="button">Quero começar</button></div>
+            <div class="demo-row"><button class="ms-button ms-button--secondary" type="button">Ver perguntas frequentes</button></div>
+            <div class="demo-row"><button class="ms-button ms-button--sm" type="button">Comprar</button><button class="ms-button" type="button" disabled>Esgotado</button></div>
+          </div>
+          <div class="panel demo ms-on-dark">
+            <p class="panel__label">Sobre cacau</p>
+            <div class="demo-row"><button class="ms-button" type="button">Quero este kit</button></div>
+            <div class="demo-row"><button class="ms-button ms-button--secondary" type="button">Ver detalhes</button></div>
+          </div>
+          <div class="panel demo panel--terracotta">
+            <p class="panel__label">Sobre terracota</p>
+            <div class="demo-row"><button class="ms-button ms-button--on-accent" type="button">Quero a linha completa</button></div>
+          </div>
+        </div>
+        <p class="note" style="margin-top: var(--ms-space-4);">No hover, uma faixa inclinada de luz atravessa o botão (550ms). Sem caixa alta, sem negrito: o peso vem da cor.</p>
+
+        <h3 class="subhead">Tags e pílulas</h3>
+        <div class="panels panels--2">
+          <div class="panel demo">
+            <p class="panel__label">Tag de produto: canto vivo, 10px, 600, caixa alta</p>
+            <div class="demo-row">
+              <span class="ms-tag ms-tag--campaign">Black Friday</span>
+              <span class="ms-tag">Anti-olheiras</span>
+              <span class="ms-tag ms-tag--sale">29% off</span>
+              <span class="ms-tag">Brinde</span>
+            </div>
+          </div>
+          <div class="panel demo">
+            <p class="panel__label">Pílula: selos de kit e de oferta</p>
+            <div class="demo-row">
+              <span class="ms-pill ms-pill--promo">Frete grátis</span>
+              <span class="ms-pill ms-pill--sale">Mais vendido</span>
+              <span class="ms-pill">Leve 2 e economize</span>
+              <span class="ms-pill ms-pill--ink ms-pill--caps">Kit + brinde</span>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="subhead">Letreiro</h3>
+        <p class="note" style="margin-bottom: var(--ms-space-5);">Velocidade constante de 90px/s (a do tema), sem aceleração. Duas versões no site: a das LPs (linho, Playfair, minúsculas) e a da Black Friday (fundo escuro, Instrument Sans em caixa alta, imagem entre as frases).</p>
+      </div>
+
+      <div class="ms-marquee ms-marquee--start-to-end" aria-label="Letreiro: peptídeo botulínico, clareia olheira, sem agulha, tecnologia coreana">
+        <div class="ms-marquee__track" data-marquee>
+          <div class="ms-marquee__group">
+            <span class="ms-marquee__text">peptídeo botulínico®</span>
+            <span class="ms-marquee__text">clareia olheira</span>
+            <span class="ms-marquee__text">sem agulha</span>
+            <span class="ms-marquee__text">tecnologia coreana</span>
+          </div>
+          <div class="ms-marquee__group" aria-hidden="true">
+            <span class="ms-marquee__text">peptídeo botulínico®</span>
+            <span class="ms-marquee__text">clareia olheira</span>
+            <span class="ms-marquee__text">sem agulha</span>
+            <span class="ms-marquee__text">tecnologia coreana</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="ms-marquee ms-marquee--campaign ms-on-dark" aria-label="Letreiro: frete grátis a partir de R$ 299, até 6x sem juros no cartão, entrega expressa para todo o Brasil">
+        <div class="ms-marquee__track" data-marquee>
+          <div class="ms-marquee__group">
+            <span class="ms-marquee__text">Frete grátis a partir de R$ 299</span>
+            <img class="ms-marquee__media" src="assets/logo-meiskin-white.svg" alt="" width="552" height="113">
+            <span class="ms-marquee__text">Até 6x sem juros no cartão</span>
+            <img class="ms-marquee__media" src="assets/logo-meiskin-white.svg" alt="" width="552" height="113">
+            <span class="ms-marquee__text">Entrega expressa para todo o Brasil</span>
+            <img class="ms-marquee__media" src="assets/logo-meiskin-white.svg" alt="" width="552" height="113">
+          </div>
+          <div class="ms-marquee__group" aria-hidden="true">
+            <span class="ms-marquee__text">Frete grátis a partir de R$ 299</span>
+            <img class="ms-marquee__media" src="assets/logo-meiskin-white.svg" alt="" width="552" height="113">
+            <span class="ms-marquee__text">Até 6x sem juros no cartão</span>
+            <img class="ms-marquee__media" src="assets/logo-meiskin-white.svg" alt="" width="552" height="113">
+            <span class="ms-marquee__text">Entrega expressa para todo o Brasil</span>
+            <img class="ms-marquee__media" src="assets/logo-meiskin-white.svg" alt="" width="552" height="113">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== AVISO DE COMPRA ===================== -->
+    <section class="section" id="aviso" aria-labelledby="aviso-titulo">
+      <div class="container">
+        <div class="section__head">
+          <h2 class="section__title" id="aviso-titulo">Aviso de compra</h2>
+          <p class="section__lead">Primeiro nome em peso médio, o verbo em Playfair itálico, o produto logo abaixo. A barra fina no pé marca quanto tempo falta para o próximo aviso.</p>
+        </div>
+
+        <div class="standalone">
+          <div class="panel panel--frost">
+            <article class="ms-purchase" data-purchase>
+              <img class="ms-purchase__thumb" src="assets/specimen/product-eyelift.jpg" alt="" width="320" height="400">
+              <div>
+                <p class="ms-purchase__title"><span class="ms-purchase__name">Mariana</span> <em>comprou</em></p>
+                <p class="ms-purchase__product">Celléris Eyelift - Leve 2º pela metade</p>
+              </div>
+              <span class="ms-purchase__timer" aria-hidden="true"></span>
+            </article>
+          </div>
+          <div class="panel ms-on-dark">
+            <article class="ms-purchase" data-purchase>
+              <img class="ms-purchase__thumb" src="assets/specimen/product-glow.jpg" alt="" width="320" height="400">
+              <div>
+                <p class="ms-purchase__title"><span class="ms-purchase__name">Mariana</span> <em>comprou</em></p>
+                <p class="ms-purchase__product">Celléris Glow + Now de Brinde</p>
+              </div>
+              <span class="ms-purchase__timer" aria-hidden="true"></span>
+            </article>
+          </div>
+        </div>
+
+        <div class="frames">
+          <figure class="frame-wrap">
+            <div class="frame">
+              <img class="frame__video" src="assets/specimen/live-frame-eyelift.jpg" alt="Quadro de live simulado com foto de campanha do Celléris Eyelift">
+              <div class="frame__notice">
+                <article class="ms-purchase ms-purchase--on-video" data-purchase>
+                  <img class="ms-purchase__thumb" src="assets/specimen/product-eyelift.jpg" alt="" width="320" height="400">
+                  <div>
+                    <p class="ms-purchase__title"><span class="ms-purchase__name">Mariana</span> <em>comprou</em></p>
+                    <p class="ms-purchase__product">Celléris Eyelift - Leve 2º pela metade</p>
+                  </div>
+                  <span class="ms-purchase__timer" aria-hidden="true"></span>
+                </article>
+              </div>
+              <div class="frame__marquee">
+                <div class="ms-marquee ms-marquee--campaign ms-on-dark">
+                  <div class="ms-marquee__track" data-marquee>
+                    <div class="ms-marquee__group">
+                      <span class="ms-marquee__text">Frete grátis a partir de R$ 299</span>
+                      <img class="ms-marquee__media" src="assets/logo-meiskin-white.svg" alt="" width="552" height="113">
+                      <span class="ms-marquee__text">Até 6x sem juros</span>
+                      <img class="ms-marquee__media" src="assets/logo-meiskin-white.svg" alt="" width="552" height="113">
+                    </div>
+                    <div class="ms-marquee__group" aria-hidden="true">
+                      <span class="ms-marquee__text">Frete grátis a partir de R$ 299</span>
+                      <img class="ms-marquee__media" src="assets/logo-meiskin-white.svg" alt="" width="552" height="113">
+                      <span class="ms-marquee__text">Até 6x sem juros</span>
+                      <img class="ms-marquee__media" src="assets/logo-meiskin-white.svg" alt="" width="552" height="113">
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <figcaption>Versão clara sobre o vídeo.</figcaption>
+          </figure>
+
+          <figure class="frame-wrap">
+            <div class="frame">
+              <img class="frame__video" src="assets/specimen/live-frame-eyelift.jpg" alt="">
+              <div class="frame__notice ms-on-dark">
+                <article class="ms-purchase ms-purchase--on-video" data-purchase>
+                  <img class="ms-purchase__thumb" src="assets/specimen/product-glow.jpg" alt="" width="320" height="400">
+                  <div>
+                    <p class="ms-purchase__title"><span class="ms-purchase__name">Mariana</span> <em>comprou</em></p>
+                    <p class="ms-purchase__product">Celléris Glow + Now de Brinde</p>
+                  </div>
+                  <span class="ms-purchase__timer" aria-hidden="true"></span>
+                </article>
+              </div>
+              <div class="frame__marquee">
+                <div class="ms-marquee ms-marquee--start-to-end">
+                  <div class="ms-marquee__track" data-marquee>
+                    <div class="ms-marquee__group">
+                      <span class="ms-marquee__text">clareia mancha</span>
+                      <span class="ms-marquee__text">uniformiza o tom</span>
+                      <span class="ms-marquee__text">tecnologia coreana</span>
+                    </div>
+                    <div class="ms-marquee__group" aria-hidden="true">
+                      <span class="ms-marquee__text">clareia mancha</span>
+                      <span class="ms-marquee__text">uniformiza o tom</span>
+                      <span class="ms-marquee__text">tecnologia coreana</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <figcaption>Versão escura (.ms-on-dark) sobre o vídeo.</figcaption>
+          </figure>
+        </div>
+
+        <div style="display:flex; justify-content:center; margin-top: var(--ms-space-8);">
+          <button class="ms-button" type="button" data-play="purchase">Reproduzir entrada</button>
+        </div>
+
+        <ul class="anatomy">
+          <li><strong>Prévia</strong><span>Escala de quem assiste no celular. No OBS o canvas tem 1080x1920 e a raiz recebe <code>font-size: var(--ms-broadcast-root-size)</code>.</span></li>
+          <li><strong>Entrada</strong><span>600ms, ease-out, sobe 1rem e escala de 0.98 para 1.</span></li>
+          <li><strong>Saída</strong><span>400ms, ease-in, sobe 0.5rem e some.</span></li>
+          <li><strong>Timer</strong><span>Barra de 2px na cor de acento, scaleX de 1 a 0 em tempo linear.</span></li>
+          <li><strong>Posições</strong><span>Ilustrativas. A distância do topo e a zona segura vêm do painel.</span></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>Design System Meiskin. Fontes Instrument Sans e Playfair Display sob licença SIL OFL 1.1 (fonts/OFL.txt).</p>
+      <p>Imagens em assets/specimen são do site meiskin.com e servem só para esta página de referência.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      // Letreiro: duração = largura de um grupo / 90px por segundo (velocidade do tema).
+      var pxPerSecond = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--ms-marquee-px-per-second')) || 90;
+      function sizeMarquees() {
+        document.querySelectorAll('[data-marquee]').forEach(function (track) {
+          var group = track.firstElementChild;
+          if (!group) return;
+          var seconds = group.getBoundingClientRect().width / pxPerSecond;
+          track.style.setProperty('--_duration', seconds.toFixed(2) + 's');
+        });
+      }
+
+      function replay(el, cls) {
+        el.classList.remove(cls);
+        void el.offsetWidth;
+        el.classList.add(cls);
+      }
+
+      document.addEventListener('click', function (event) {
+        var button = event.target.closest('[data-play]');
+        if (!button) return;
+        if (button.dataset.play === 'motion') replay(document.getElementById('motion'), 'is-playing');
+        if (button.dataset.play === 'purchase') {
+          document.querySelectorAll('[data-purchase]').forEach(function (card) { replay(card, 'is-entering'); });
+        }
+      });
+
+      // Confere se as 6 faces locais carregaram (sem fallback).
+      var faces = [
+        ['400', 'normal', 'Instrument Sans'],
+        ['400', 'italic', 'Instrument Sans'],
+        ['500', 'normal', 'Instrument Sans'],
+        ['600', 'normal', 'Instrument Sans'],
+        ['400', 'normal', 'Playfair Display'],
+        ['400', 'italic', 'Playfair Display']
+      ];
+      var status = document.getElementById('font-status');
+      Promise.all(faces.map(function (f) {
+        return document.fonts.load(f[1] + ' ' + f[0] + ' 16px "' + f[2] + '"', 'Aaçãé');
+      })).then(function () {
+        return document.fonts.ready;
+      }).then(function () {
+        var ok = faces.filter(function (f) { return document.fonts.check(f[1] + ' ' + f[0] + ' 16px "' + f[2] + '"', 'Aaçãé'); }).length;
+        var loaded = Array.from(document.fonts).filter(function (face) { return face.status === 'loaded'; }).length;
+        status.dataset.state = ok === faces.length && loaded >= faces.length ? 'ok' : 'fail';
+        status.textContent = ok === faces.length && loaded >= faces.length
+          ? 'Fontes locais carregadas: ' + loaded + ' arquivos woff2, 6 de 6 estilos.'
+          : 'Atenção: só ' + ok + ' de 6 estilos carregaram. Confira o caminho de fonts/.';
+        sizeMarquees();
+        document.querySelectorAll('[data-purchase]').forEach(function (card) { replay(card, 'is-entering'); });
+      });
+
+      window.addEventListener('resize', sizeMarquees);
+      sizeMarquees();
+    })();
+  </script>
+</body>
+</html>

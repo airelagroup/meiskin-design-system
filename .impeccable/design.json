@@ -1,0 +1,352 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-16T12:00:00Z",
+  "title": "Design System: Meiskin",
+  "extensions": {
+    "colorMeta": {
+      "cocoa": {
+        "role": "primary",
+        "displayName": "Cacau",
+        "canonical": "#321e1e"
+      },
+      "terracotta": {
+        "role": "secondary",
+        "displayName": "Terracota",
+        "canonical": "#b34a2e"
+      },
+      "terracotta-deep": {
+        "role": "secondary",
+        "displayName": "Terracota queimada",
+        "canonical": "#9c3f27"
+      },
+      "ember": {
+        "role": "tertiary",
+        "displayName": "Brasa",
+        "canonical": "#d96340"
+      },
+      "olive": {
+        "role": "tertiary",
+        "displayName": "Oliva",
+        "canonical": "#52572e"
+      },
+      "porcelain": {
+        "role": "neutral",
+        "displayName": "Porcelana",
+        "canonical": "#faf4f0"
+      },
+      "white": {
+        "role": "neutral",
+        "displayName": "Branco",
+        "canonical": "#ffffff"
+      },
+      "linen": {
+        "role": "neutral",
+        "displayName": "Linho",
+        "canonical": "#edddd0"
+      },
+      "sand": {
+        "role": "neutral",
+        "displayName": "Areia",
+        "canonical": "#f1e4d3"
+      },
+      "cocoa-deep": {
+        "role": "neutral",
+        "displayName": "Cacau profundo",
+        "canonical": "#230f0f"
+      },
+      "cocoa-70": {
+        "role": "neutral",
+        "displayName": "Cacau 70 (derivado)",
+        "canonical": "#6e5e5d"
+      },
+      "cocoa-10": {
+        "role": "neutral",
+        "displayName": "Cacau 10 (derivado)",
+        "canonical": "#e6dfdb"
+      },
+      "porcelain-70": {
+        "role": "neutral",
+        "displayName": "Porcelana 70 (derivado)",
+        "canonical": "#beb4b1"
+      },
+      "porcelain-10": {
+        "role": "neutral",
+        "displayName": "Porcelana 10 (derivado)",
+        "canonical": "#463333"
+      },
+      "sale-green": {
+        "role": "functional",
+        "displayName": "Verde oferta",
+        "canonical": "#049049"
+      },
+      "campaign-black": {
+        "role": "functional",
+        "displayName": "Preto campanha",
+        "canonical": "#000000"
+      }
+    },
+    "typographyMeta": {
+      "statement": {
+        "displayName": "Statement",
+        "purpose": "Frases curtas escalonadas da seção de promessa, palavra-chave sublinhada."
+      },
+      "display": {
+        "displayName": "Display / H1",
+        "purpose": "Título do produto e topo de página."
+      },
+      "headline": {
+        "displayName": "Headline / H2",
+        "purpose": "Título de seção em Playfair romano."
+      },
+      "editorial": {
+        "displayName": "Editorial",
+        "purpose": "Título em Instrument Sans com uma palavra em Playfair itálico."
+      },
+      "title": {
+        "displayName": "Title / H4",
+        "purpose": "Itens de benefício, passos, rótulo de kit."
+      },
+      "price": {
+        "displayName": "Preço",
+        "purpose": "Preço no Pix em brasa."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Corpo de texto; 1.5 em parágrafos, 1.2 em frases curtas."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Navegação, subheading, faixa de anúncio."
+      },
+      "eyebrow": {
+        "displayName": "Eyebrow",
+        "purpose": "Rótulo editorial entre fios, no máximo um a cada três seções."
+      },
+      "tag": {
+        "displayName": "Tag",
+        "purpose": "Selo de produto, 600, caixa alta, canto vivo."
+      },
+      "purchase-title": {
+        "displayName": "Aviso de compra",
+        "purpose": "Primeiro nome em 500 e verbo em Playfair itálico."
+      }
+    },
+    "shadows": [
+      {
+        "name": "shadow-xs",
+        "value": "0 2px 4px rgb(50 30 30 / 0.05)",
+        "purpose": "Controle ou linha que se descola de leve."
+      },
+      {
+        "name": "shadow-sm",
+        "value": "0 4px 12px rgb(50 30 30 / 0.12)",
+        "purpose": "Botão flutuante."
+      },
+      {
+        "name": "shadow-md",
+        "value": "0 10px 30px rgb(50 30 30 / 0.12)",
+        "purpose": "Cartão solto sobre porcelana."
+      },
+      {
+        "name": "shadow-lg",
+        "value": "0 28px 48px -28px rgb(50 30 30 / 0.9)",
+        "purpose": "Kit em destaque em cacau."
+      },
+      {
+        "name": "shadow-on-video",
+        "value": "0 26px 50px -22px rgb(0 0 0 / 0.6), 0 0 0 1px rgb(255 255 255 / 0.18)",
+        "purpose": "Aviso de compra sobre o vídeo da live."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Assinatura: toda entrada e revelação."
+      },
+      {
+        "name": "ease-in",
+        "value": "cubic-bezier(0.7, 0, 0.84, 0)",
+        "purpose": "Saídas (espelho do ease-out, derivado)."
+      },
+      {
+        "name": "ease-standard",
+        "value": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "purpose": "Troca de estado simples."
+      },
+      {
+        "name": "ease-spring",
+        "value": "cubic-bezier(0.34, 1.56, 0.64, 1)",
+        "purpose": "Micro-hover com leve sobra."
+      },
+      {
+        "name": "ease-sweep",
+        "value": "cubic-bezier(0.19, 1, 0.22, 1)",
+        "purpose": "Brilho que atravessa o botão no hover (550ms)."
+      },
+      {
+        "name": "durations",
+        "value": "200ms / 400ms / 600ms / 800ms / 1100ms",
+        "purpose": "Hover, estado e saída, entrada do aviso, revelação de bloco, título grande."
+      },
+      {
+        "name": "marquee",
+        "value": "linear, 90px/s",
+        "purpose": "Letreiro; duração = largura do grupo / 90."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "700px"
+      },
+      {
+        "name": "md",
+        "value": "1000px"
+      },
+      {
+        "name": "lg",
+        "value": "1399px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Ação principal: pílula cacau, texto branco, brilho inclinado no hover.",
+      "html": "<button class=\"ds-btn\">Quero começar</button>",
+      "css": ".ds-btn { position: relative; overflow: hidden; isolation: isolate; display: inline-flex; align-items: center; justify-content: center; min-height: 3rem; padding: 0.875rem 2.5rem; border: 1px solid transparent; border-radius: var(--ms-radius-button); background: var(--ms-color-button); color: var(--ms-color-on-button); font: 400 var(--ms-text-base)/1 var(--ms-font-sans); cursor: pointer; transition: transform var(--ms-duration-1) var(--ms-ease-out); } .ds-btn::after { content: ''; position: absolute; inset: 0; z-index: -1; background: rgb(255 255 255 / 0.12); clip-path: polygon(10px 0, 40px 0, 30px 100%, 0 100%); transform: translateX(-40px); transition: transform 550ms var(--ms-ease-sweep); } .ds-btn:hover::after { transform: translateX(100%); } .ds-btn:active { transform: translateY(1px); } .ds-btn:focus-visible { outline: 2px solid var(--ms-color-focus); outline-offset: 3px; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Ação secundária: contorno de 1px na cor do texto.",
+      "html": "<button class=\"ds-btn-secondary\">Ver perguntas frequentes</button>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; justify-content: center; min-height: 3rem; padding: 0.875rem 2.5rem; border: 1px solid var(--ms-color-border-strong); border-radius: var(--ms-radius-button); background: transparent; color: var(--ms-color-ink); font: 400 var(--ms-text-base)/1 var(--ms-font-sans); cursor: pointer; transition: background-color var(--ms-duration-1) var(--ms-ease-standard); } .ds-btn-secondary:hover { background: var(--ms-color-tint); } .ds-btn-secondary:focus-visible { outline: 2px solid var(--ms-color-focus); outline-offset: 3px; }"
+    },
+    {
+      "name": "Eyebrow + Editorial Heading",
+      "kind": "custom",
+      "refersTo": "eyebrow",
+      "description": "Rótulo entre fios sobre título em sans com uma palavra em Playfair itálico.",
+      "html": "<div class=\"ds-editorial\"><p class=\"ds-eyebrow\">O começo</p><h2 class=\"ds-editorial-title\">Seu olhar mudou <em>aos poucos</em>.</h2></div>",
+      "css": ".ds-editorial { display: grid; gap: 1rem; } .ds-eyebrow { display: inline-flex; align-items: center; gap: 0.75rem; margin: 0; font: 400 var(--ms-text-base)/1.2 var(--ms-font-sans); letter-spacing: 0.04em; color: var(--ms-color-ink); opacity: 0.7; } .ds-eyebrow::before { content: ''; width: 1.5rem; height: 1px; background: currentColor; } .ds-editorial-title { margin: 0; font: 400 var(--ms-text-editorial)/1.1 var(--ms-font-sans); letter-spacing: -0.02em; color: var(--ms-color-ink); text-wrap: balance; } .ds-editorial-title em { font-family: var(--ms-font-serif); font-style: italic; letter-spacing: -0.01em; }"
+    },
+    {
+      "name": "Product Tag",
+      "kind": "chip",
+      "refersTo": "tag",
+      "description": "Selo de produto com canto vivo; variante de oferta em verde.",
+      "html": "<span class=\"ds-tag\">Anti-olheiras</span> <span class=\"ds-tag ds-tag--sale\">29% off</span>",
+      "css": ".ds-tag { display: inline-flex; padding: 0.375rem; border-radius: 0; background: var(--ms-color-tint-strong); color: var(--ms-color-ink); font: 600 var(--ms-text-2xs)/1.2 var(--ms-font-sans); text-transform: uppercase; } .ds-tag--sale { background: var(--ms-color-sale); color: var(--ms-color-on-sale); }"
+    },
+    {
+      "name": "Pill",
+      "kind": "chip",
+      "refersTo": "pill-promo",
+      "description": "Selo de kit em pílula; brasa com texto cacau profundo.",
+      "html": "<span class=\"ds-pill\">Frete grátis</span>",
+      "css": ".ds-pill { display: inline-flex; padding: 0.25rem 0.625rem; border-radius: var(--ms-radius-pill); background: var(--ms-palette-ember); color: var(--ms-palette-cocoa-deep); font: 500 var(--ms-text-xs)/1.2 var(--ms-font-sans); }"
+    },
+    {
+      "name": "Purchase Notification",
+      "kind": "card",
+      "refersTo": "purchase-card",
+      "description": "Aviso de compra do overlay: miniatura, primeiro nome, verbo em Playfair itálico, produto e timer.",
+      "html": "<article class=\"ds-purchase\"><span class=\"ds-purchase-thumb\"></span><div><p class=\"ds-purchase-title\"><strong>Mariana</strong> <em>comprou</em></p><p class=\"ds-purchase-product\">Celléris Eyelift - Leve 2º pela metade</p></div><span class=\"ds-purchase-timer\"></span></article>",
+      "css": ".ds-purchase { position: relative; overflow: hidden; display: grid; grid-template-columns: 3.5rem 1fr; gap: 1rem; align-items: center; width: min(100%, 22rem); padding: 0.75rem 1.25rem 0.75rem 0.75rem; border-radius: var(--ms-radius-md); background: var(--ms-color-surface); color: var(--ms-color-ink); box-shadow: var(--ms-shadow-md); animation: ds-purchase-in var(--ms-duration-3) var(--ms-ease-out) both; } .ds-purchase-thumb { width: 3.5rem; aspect-ratio: 4 / 5; border-radius: var(--ms-radius-xs); background: var(--ms-palette-white); box-shadow: inset 0 0 0 1px var(--ms-color-border); } .ds-purchase p { margin: 0; } .ds-purchase-title { font: 400 var(--ms-text-lg)/1.15 var(--ms-font-sans); letter-spacing: -0.02em; } .ds-purchase-title strong { font-weight: 500; } .ds-purchase-title em { font-family: var(--ms-font-serif); font-style: italic; } .ds-purchase-product { margin-top: 0.3rem !important; font: 400 var(--ms-text-base)/1.3 var(--ms-font-sans); color: var(--ms-color-ink-muted); } .ds-purchase-timer { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--ms-color-accent); transform-origin: left; animation: ds-timer 6s linear both; } @keyframes ds-purchase-in { from { opacity: 0; transform: translateY(-1rem) scale(0.98); } } @keyframes ds-timer { to { transform: scaleX(0); } }"
+    },
+    {
+      "name": "Marquee",
+      "kind": "custom",
+      "refersTo": "marquee",
+      "description": "Letreiro das LPs: faixa linho, Playfair em minúsculas, linear a 90px/s.",
+      "html": "<div class=\"ds-marquee\"><div class=\"ds-marquee-track\"><span>peptídeo botulínico®</span><span>sem agulha</span><span>tecnologia coreana</span><span aria-hidden=\"true\">peptídeo botulínico®</span><span aria-hidden=\"true\">sem agulha</span><span aria-hidden=\"true\">tecnologia coreana</span></div></div>",
+      "css": ".ds-marquee { overflow: hidden; padding-block: 1.5rem; background: var(--ms-color-surface-alt); color: var(--ms-color-ink); } .ds-marquee-track { display: flex; gap: 3rem; width: max-content; padding-inline-end: 3rem; animation: ds-marquee 14s linear infinite; } .ds-marquee-track span { font: 400 1.75rem/1.2 var(--ms-font-serif); letter-spacing: -0.05em; white-space: nowrap; } @keyframes ds-marquee { to { transform: translateX(-50%); } }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Cacau sobre Porcelana",
+    "overview": "A Meiskin fala como uma revista de pele, não como uma farmácia. O fundo é porcelana e o texto é cacau; entre as faixas claras, a página alterna blocos inteiros de cacau, linho e, uma única vez, terracota. Instrument Sans conduz o texto e a voz editorial; Playfair Display dá o tom de revista nos títulos e, em itálico, marca a palavra que importa. O ornamento é fio de 1px e curva fina, e o movimento pousa devagar com uma única curva.",
+    "keyCharacteristics": [
+      "Porcelana como fundo, cacau como texto e botão; nunca preto puro fora da campanha de Black Friday.",
+      "Faixas de cor inteira fazem o ritmo da página; sombra é exceção.",
+      "Título editorial em Instrument Sans com uma palavra em Playfair Display itálico.",
+      "Títulos de seção em Playfair romano 400 com espaçamento -0.05em.",
+      "Fios de 1px e círculos finos como ornamento.",
+      "Botões em pílula, sem caixa alta, sem negrito, com brilho inclinado no hover.",
+      "Uma curva de movimento para tudo: cubic-bezier(.16, 1, .3, 1)."
+    ],
+    "rules": [
+      {
+        "name": "A Regra da Terracota Única",
+        "body": "Terracota como fundo de faixa inteira aparece uma vez por página.",
+        "section": "colors"
+      },
+      {
+        "name": "A Regra da Brasa no Escuro",
+        "body": "Sobre cacau, o acento passa da terracota (2.9:1) para a brasa (4.3:1).",
+        "section": "colors"
+      },
+      {
+        "name": "A Regra Sem Cor Nova",
+        "body": "Tons intermediários são misturas de cacau com o fundo; não existe cinza neutro.",
+        "section": "colors"
+      },
+      {
+        "name": "A Regra da Palavra em Itálico",
+        "body": "Uma palavra ou expressão curta por título editorial vai para Playfair itálico.",
+        "section": "typography"
+      },
+      {
+        "name": "A Regra das Duas Vozes",
+        "body": "Playfair nunca é corpo, botão, preço ou rótulo; Instrument Sans nunca é título de seção.",
+        "section": "typography"
+      },
+      {
+        "name": "A Regra do Plano por Padrão",
+        "body": "Sem sombra se a peça não flutua; para separar seções, troque a cor da faixa.",
+        "section": "elevation"
+      },
+      {
+        "name": "A Regra Sem Vidro",
+        "body": "Nada de backdrop-filter no overlay: o vídeo do OBS fica por baixo da página.",
+        "section": "elevation"
+      },
+      {
+        "name": "A Regra do Fio",
+        "body": "Ornamento é fio de 1px em currentColor.",
+        "section": "elevation"
+      },
+      {
+        "name": "A Regra do Fundo Transparente",
+        "body": "No overlay, html, body e raiz são transparentes; cada peça traz o próprio fundo.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do usar porcelana (#faf4f0) como fundo e cacau (#321e1e) como texto e botão em tudo que é claro.",
+      "Do referenciar papéis (--ms-color-ink, --ms-color-surface) e trocar o contexto com .ms-on-dark.",
+      "Do manter uma palavra em Playfair itálico por título editorial.",
+      "Do usar a terracota como faixa inteira uma vez por página.",
+      "Do trocar o acento para brasa sobre cacau.",
+      "Do usar cubic-bezier(.16, 1, .3, 1) em toda entrada e revelação.",
+      "Do carregar as fontes de fonts.css e esperar document.fonts.ready antes do primeiro aviso no overlay.",
+      "Do escalar o overlay pela raiz (--ms-broadcast-root-size)."
+    ],
+    "donts": [
+      "Don't usar preto puro fora da campanha de Black Friday, nem cinza neutro.",
+      "Don't colocar Playfair em corpo, botão, preço ou rótulo; nem Instrument Sans em título de seção.",
+      "Don't usar caixa alta ou negrito em botão.",
+      "Don't usar terracota como texto ou acento sobre cacau.",
+      "Don't usar brasa em texto menor que 20px sobre fundo claro.",
+      "Don't pôr backdrop-filter, filter: blur ou animação de top/left/width no overlay.",
+      "Don't deixar fundo opaco ou branco na página do overlay.",
+      "Don't repetir o rótulo editorial acima de toda seção.",
+      "Don't escrever o travessão do rótulo editorial como caractere."
+    ]
+  }
+}
