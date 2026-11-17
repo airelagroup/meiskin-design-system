@@ -420,6 +420,17 @@ Instrument Sans 400 com uma palavra em Playfair itálico (ver Typography). `text
 - **Entrada:** 600ms, `--ms-ease-out`, desce 0.5rem até o lugar e aparece.
 - **Movimento reduzido:** bolinha parada e cheia. Use `animation: none`, não uma duração curta: a regra de 0.01ms do painel faria a bolinha piscar a cada quadro na prévia.
 
+### Moldura da convidada (overlay)
+- **O que é:** a tela dividida da cena "Convidada" do OBS. É uma fonte de navegador à parte (`/overlay/convidada`), por cima do overlay principal e das duas câmeras. Desenha só a linha do meio e o @; não pinta fundo, porque as câmeras são fontes do OBS por baixo.
+- **Linha:** de ponta a ponta, centrada em `splitPx` (padrão 960, de 600 a 1320). Porcelana, espessura de `--ms-space-1 / 2` (5.5px na tela de 1080x1920, 2px no celular, o mesmo fio do cronômetro do aviso), com um contorno cacau-profundo a 40% de 1/22rem. Sozinha, a porcelana some numa parede clara; com o contorno, lê-se sobre parede clara e sobre quarto escuro. Sem terracota: a única superfície terracota do overlay é o cupom.
+- **Etiqueta do @:** a mesma pílula do selo AO VIVO (porcelana, texto cacau, raio de 999px, `shadow-on-video`), logo abaixo da linha (`--ms-space-4`), à esquerda, dentro das laterais da plataforma. Instrument Sans 500, 14px, sem caixa alta, porque o @ distingue maiúsculas. O "@" em `--ms-color-ink-muted` e peso 400, o nome em 500. Padding 8px 16px. Nome longo corta com reticências dentro das laterais (até 30 caracteres cabem).
+- **Sem @:** só a linha.
+- **Entrada:** a linha se abre do centro para as pontas (`scaleX` de 0 a 1, 800ms, `--ms-ease-out`); o nome desce 0.5rem até o lugar depois de 400ms, em 600ms. Só `transform` e `opacity`. Roda quando a fonte carrega e quando o @ aparece; trocar o @ não repete a entrada.
+- **Camadas:** a linha fica abaixo dos avisos de compra (z-index 1), que nunca somem por causa dela.
+- **Movimento reduzido:** sem animação.
+- **Conteúdo:** o @ que a equipe digitou em "Ao vivo agora". O @ de exemplo ("convidada") existe só na prévia do painel e nunca vai ao ar.
+- **Medidas das câmeras:** o painel mostra posição e tamanho de cada metade (0, 0 e 1080 × N; 0, N e 1080 × 1920 − N) e quantos pixels cada uma mantém livres da interface da plataforma (a de cima perde o topo coberto, a de baixo perde os comentários).
+
 ## Do's and Don'ts
 
 ### Do:
