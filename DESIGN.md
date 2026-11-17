@@ -437,6 +437,16 @@ Instrument Sans 400 com uma palavra em Playfair itálico (ver Typography). `text
 - **Camadas:** fica abaixo de todas as outras peças (z-index 1, a primeira no canvas), então cupom, selo, aviso e letreiro passam por cima dele.
 - **Movimento reduzido:** sem onda, sem entrada, sem queda dos algarismos; os anéis do fundo ficam parados.
 
+### Resultados (overlay)
+- **O que é:** as fotos de antes e depois do produto que a equipe pôs no ar em "Vale na hora", na seção "Resultados". A biblioteca é única (cada foto tem um produto da loja); cada tela decide se mostra a peça, onde e com que largura (300 a 1080px, padrão 900px). `x` é o centro e `y` o topo; a largura nunca passa de `2 × min(x, 1080 − x)`. Produto sem fotos, ou nada no ar: a peça não desenha nada.
+- **Quadro:** a moldura da marca, sem legenda e sem texto. Porcelana com raio de 16px, padding `--ms-space-2` (o passe-partout) e `shadow-on-video`, superfície sólida (A Regra Sem Vidro). Dentro, um poço linho (`--ms-color-surface-alt`) com raio concêntrico (16px menos o padding) que segura a foto inteira (`object-fit: contain`): a proporção de cada foto é respeitada, e o que sobra é linho, nunca corte. Sem terracota como superfície.
+- **Proporção fixa 4:5,** porque o painel desenha o contorno do arrasto e avisa de sobreposição com ela: altura = largura × 1,25 (`aspect-ratio: 4 / 5` em `.ov-results`, em `overlay.css`, e `resultsHeightPx` em `src/overlay/placement.ts`; mude os dois juntos). Um teste compara os dois.
+- **Troca de fotos:** uma por vez, na ordem da biblioteca, a cada "Tempo de cada foto" (3 a 30s, padrão 6s), contado pelo relógio do servidor a partir do momento em que o produto entra no ar. As fotos se cruzam (a que sai e a que entra, ao mesmo tempo) em 800ms com `--ms-ease-standard`. Só `opacity`.
+- **Cronômetro:** com duas fotos ou mais, a barra de 2px no pé do passe-partout (a do aviso de compra), em terracota, `scaleX` de 1 a 0 em tempo linear durante o tempo da foto. Mostra quando a próxima chega, sem número.
+- **Entrada e saída (só `transform` e `opacity`):** sobe `--ms-space-2` de `scale(.98)` e aparece em 600ms, `--ms-ease-out` (a do aviso); sai subindo `--ms-space-2` e some em 400ms, `--ms-ease-in`. Trocar de produto no ar não repete a entrada: as fotos se cruzam.
+- **Movimento reduzido:** a troca é um corte, sem entrada, sem saída animada e sem barra.
+- **Conteúdo:** só fotos que a cliente autorizou, avisado na seção. As imagens são da equipe (até 8 MB cada); nenhuma foto de exemplo vai ao ar.
+
 ### Tela com fundo da marca
 - **O que é:** uma tela com fundo "Cor da marca" cobre a câmera inteira com o campo cacau (`--ms-color-surface-inverse`), sólido, sem gradiente. É a tela "Em instantes": o texto em destaque no campo, a contagem embaixo, e as peças que estiverem ligadas (cupom, selo, letreiro) com as próprias superfícies por cima.
 - **Detalhe da marca:** atrás do texto em destaque, três círculos concêntricos de 1px (o ornamento que o site põe atrás da terracota), em porcelana a 20%, de 26rem de diâmetro, centrados na linha do texto. Cada um se abre de `scale(.45)` a `scale(1.3)` e some, em 13.2s lineares, um a cada 4.4s: uma onda lenta que nunca para. Só `transform` e `opacity`. Os círculos passam por baixo das outras peças. Com movimento reduzido, ficam parados em três tamanhos.
