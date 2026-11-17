@@ -208,29 +208,23 @@ components:
     rounded: "{rounded.md}"
     padding: "12px 20px 12px 12px"
     width: "352px"
-  coupon-cartao:
-    backgroundColor: "{colors.terracotta}"
-    textColor: "{colors.porcelain}"
-    rounded: "{rounded.lg}"
-    padding: "0 32px"
-    height: "88px"
-  coupon-etiqueta:
-    backgroundColor: "{colors.cocoa}"
-    textColor: "{colors.porcelain}"
-    rounded: "{rounded.none}"
-    padding: "0 20px"
-    height: "92px"
-  coupon-etiqueta-tag:
-    backgroundColor: "{colors.ember}"
-    textColor: "{colors.cocoa-deep}"
-    rounded: "{rounded.none}"
-    padding: "7px 12px"
   coupon-pilula:
     backgroundColor: "{colors.porcelain}"
     textColor: "{colors.cocoa}"
     rounded: "{rounded.pill}"
-    padding: "0 32px 0 24px"
-    height: "72px"
+    padding: "0 27px 0 20px"
+    height: "60px"
+  coupon-pilula-small:
+    backgroundColor: "{colors.porcelain}"
+    textColor: "{colors.cocoa}"
+    rounded: "{rounded.pill}"
+    padding: "0 20px 0 15px"
+    height: "36px"
+  headline-card:
+    backgroundColor: "{colors.cocoa}"
+    textColor: "{colors.porcelain}"
+    rounded: "{rounded.md}"
+    padding: "16px 24px"
   live-badge:
     backgroundColor: "{colors.porcelain}"
     textColor: "{colors.cocoa}"
@@ -355,7 +349,7 @@ O site é largo (container de 100% com respiro lateral de 20, 32 e 48px conforme
 **Overlay (OBS):** o canvas tem 1080x1920 e é visto num celular de cerca de 390px de largura, ou seja, reduzido 2.77 vezes. Para que 1rem do sistema apareça na tela de quem assiste com o mesmo tamanho que tem no site, a raiz do overlay recebe `font-size: var(--ms-broadcast-root-size)` (275%). Como todos os tokens de tamanho são em rem, nada mais precisa mudar. O topo (avatar, contador) e o pé (comentários) da tela são cobertos pela interface do app: a distância do topo vem do painel.
 
 ### Named Rules
-**A Regra do Fundo Transparente.** No overlay, `html`, `body` e a raiz são sempre transparentes. Cada peça traz o próprio fundo sólido.
+**A Regra do Fundo Transparente.** No overlay, `html`, `body` e a raiz são sempre transparentes, e o canvas também, a não ser numa tela com fundo da marca (escolha explícita, por tela). Cada peça traz o próprio fundo sólido.
 
 ## Elevation & Depth
 
@@ -418,22 +412,35 @@ Instrument Sans 400 com uma palavra em Playfair itálico (ver Typography). `text
 - **Conteúdo:** só o primeiro nome. Nada de sobrenome, cidade, valor ou número de pedido.
 
 ### Cupom (overlay)
-- **Lugar:** posição livre, arrastada na prévia do painel, separada para cada overlay (principal e convidada). `x` é o centro e `y` o topo; a largura nunca passa de `2 × min(x, 1080 − x)`, para não sair da tela.
-- **Conteúdo:** o mesmo nos três estilos: o rótulo "Cupom", o código em caixa alta e, se houver, a frase curta numa linha só, cortada com reticências. O que a equipe digitou em "Ao vivo agora". O cupom de exemplo ("CUPOM10") existe só na prévia do painel e nunca vai ao ar.
-- **Três estilos,** escolhidos em "Estilo do cupom" no painel, um por overlay. Todos têm superfície sólida (nada de vidro, A Regra Sem Vidro), `shadow-on-video` e terracota só no cupom (A Regra da Terracota Única). O cupom antigo, em forma de ingresso com picote, saiu.
-  - **Cartão (1):** cartão terracota com texto porcelana (4.9:1), raio de 20px, tudo centralizado. O rótulo é o rótulo editorial centralizado: um fio de 24x1px de cada lado, a 55% de opacidade, 12px de vão. Atrás, dois círculos concêntricos de 1px em porcelana a 28% (o ornamento que o site põe atrás da terracota), da largura do cartão e de 86% dela: dentro do cartão só aparecem as pontas, como dois arcos que abraçam o código, longe do texto. Sobre terracota não há texto secundário (porcelana a 70% cai para 3.2:1): a hierarquia vem do tamanho.
-  - **Etiqueta (2):** a tag de produto do catálogo, de canto vivo. Um bloco cacau com o código em porcelana (Instrument Sans 600) e a frase em porcelana 70 (7.7:1); em cima, encostada à esquerda, a tag "CUPOM" em brasa com texto cacau profundo (5.1:1), Instrument Sans 600 11px, caixa alta, +0.06em (A Regra da Brasa no Escuro, pelos papéis de `.ms-on-dark`).
-  - **Pílula (3):** a pílula da marca (999px), porcelana com texto cacau, como o aviso de compra. Lê-se como uma frase: "*Cupom*" em Playfair itálico 20px, em terracota (4.9:1), e o código na mesma linha de base, como o "**Mariana** *comprou*" do aviso; a frase embaixo, em cacau 70.
-- **Altura fixa por estilo,** com ou sem frase, porque o painel calcula contornos e avisos de sobreposição com ela: Cartão 5.5rem (242px na tela de 1080x1920), Etiqueta 5.75rem (253px), Pílula 4.5rem (198px). O valor está em `overlay.css` (`--ov-coupon-h` em `.ov-coupon[data-style]`) e em `couponHeightPx` (`src/overlay/placement.ts`); mude os dois juntos. Um teste compara os dois.
-- **Código longo:** até 12 caracteres em 26px, de 13 a 16 em 20px, de 17 a 20 em 16px, nos três estilos. Assim 20 caracteres de código e 40 de frase cabem numa linha no centro da tela.
-- **Largura:** a do conteúdo, de no mínimo 160px até a largura máxima da posição.
-- **Entrada e saída (só `transform` e `opacity`):**
-  - **Cartão:** sobe de `translateY(1rem) scale(.96)` em 600ms, `--ms-ease-out`; os arcos se abrem de `scale(.55)` em 800ms, como uma onda, e o texto chega logo depois. Sai descendo 0.5rem em 400ms, `--ms-ease-in`.
-  - **Etiqueta:** o bloco entra da esquerda (1.5rem) em 600ms; depois de 300ms a tag sobe de trás dele. Na saída a tag desce de volta para trás do bloco (200ms) e o bloco segue 1rem para a direita e some (400ms).
-  - **Pílula:** cresce do próprio centro, de `scale(.82)`, em 600ms com `--ms-ease-out`; o texto chega da esquerda (0.5rem) logo depois. Sai encolhendo para `scale(.9)` em 400ms, `--ms-ease-in`.
-  - Trocar o estilo no painel monta a peça de novo, então a prévia mostra a entrada do estilo escolhido.
-- **Destaque:** a cada 8s, a faixa de luz inclinada do botão (14% da cor do texto da superfície) atravessa o cupom em 1100ms com `--ms-ease-sweep`, nos três estilos. Chama o olho de volta para o código sem nada piscar. Só `transform`.
+- **Lugar:** posição livre, arrastada na prévia do painel, separada para cada tela. `x` é o centro e `y` o topo; a largura nunca passa de `2 × min(x, 1080 − x)`, para não sair da tela.
+- **Conteúdo:** o rótulo "Cupom", o código em caixa alta e, no tamanho normal, a frase curta numa linha só, cortada com reticências. O que a equipe digitou na seção do cupom. O cupom de exemplo ("CUPOM10") existe só na prévia do painel e nunca vai ao ar.
+- **Forma:** a pílula da marca (999px), porcelana com texto cacau, como o aviso de compra, com `shadow-on-video` e superfície sólida (nada de vidro, A Regra Sem Vidro). Lê-se como uma frase: "*Cupom*" em Playfair itálico, em terracota (4.9:1), e o código na mesma linha de base, como o "**Mariana** *comprou*" do aviso. O Cartão terracota e a Etiqueta de canto vivo saíram; antes deles saiu o cupom em forma de ingresso.
+- **Dois tamanhos,** escolhidos em "Tamanho" na seção do cupom, um por tela:
+  - **Normal:** a pílula de antes a 85% (tipo, espaços e altura). "*Cupom*" em 17px, o código em 22px e a frase embaixo, em cacau 70, 12px. Padding 0 27px 0 20px.
+  - **Pequeno:** uma linha só, "*Cupom* CÓDIGO", sem a frase, com 60% da altura do normal (36px, a altura do botão pequeno). Código em 16px, "*Cupom*" em 12px. Padding 0 20px 0 15px.
+- **Altura fixa por tamanho,** com ou sem frase, porque o painel calcula contornos e avisos de sobreposição com ela: normal 3.75rem (165px na tela de 1080x1920), pequeno 2.25rem (99px). O valor está em `overlay.css` (`--ov-coupon-h` em `.ov-coupon` e em `.ov-coupon[data-coupon-size='small']`) e em `couponHeightPx` (`src/overlay/placement.ts`); mude os dois juntos. Um teste compara os dois.
+- **Código longo:** desce de tamanho com o comprimento (até 12 caracteres, de 13 a 16, de 17 a 20), nunca abaixo de 12px no celular, para que 20 caracteres de código caibam numa linha.
+- **Largura:** a do conteúdo, de no mínimo 136px (normal) ou 99px (pequeno) até a largura máxima da posição.
+- **Entrada e saída (só `transform` e `opacity`):** cresce do próprio centro, de `scale(.82)`, em 600ms com `--ms-ease-out`; o texto chega da esquerda (0.5rem) logo depois. Sai encolhendo para `scale(.9)` em 400ms, `--ms-ease-in`.
+- **Destaque:** a cada 8s, a faixa de luz inclinada do botão (14% da cor do texto) atravessa a pílula em 1100ms com `--ms-ease-sweep`. Chama o olho de volta para o código sem nada piscar. Só `transform`.
 - **Movimento reduzido:** sem entrada, sem saída animada e sem faixa de luz.
+
+### Texto em destaque (overlay)
+- **O que é:** um texto grande que a equipe escreve na seção "Texto em destaque" ("Em instantes", "Voltamos já"), até 40 caracteres, com a contagem regressiva embaixo quando há uma correndo. Posição livre por tela, como o cupom (`x` centro, `y` topo).
+- **Tipografia:** o título editorial da marca. Instrument Sans 400, -0.02em, entrelinha 1.1, centralizado, `text-wrap: balance`; a última palavra vai para Playfair itálico 400, -0.01em ("Em *instantes*", "Voltamos *já*"). É A Regra da Palavra em Itálico aplicada sozinha: em português a última palavra costuma ser a que carrega a frase. Com uma palavra só, nada vai para o itálico (nunca o título inteiro).
+- **Tamanho:** 48px no celular (3rem) até 16 caracteres, 36px até 26 e 28px até 40, para caber em duas linhas. Mais que duas linhas (numa posição muito perto da borda) é cortado.
+- **Cor:** porcelana sobre cacau (os papéis de `.ms-on-dark`). Sobre a câmera traz o próprio cartão cacau (raio de 16px, padding 16px 24px, `shadow-on-video`), com 24px de folga de cada lado da tela; sobre o fundo da marca fica direto no campo, com o mesmo padding, para quebrar as linhas do mesmo jeito.
+- **Contagem regressiva:** com `onAir.countdown.endsAt` no futuro, o tempo que falta aparece embaixo, em `m:ss`, contado pelo relógio do servidor (o do OBS pode estar adiantado ou atrasado). Instrument Sans 500, 26px, algarismos de largura fixa, em brasa (A Regra da Brasa no Escuro, 4.3:1), entre dois fios de 24x1px em porcelana a 55% (o fio do rótulo editorial). A cada segundo, o algarismo que muda cai 0.35em até o lugar em 400ms. Ao chegar a 0 (ou se a equipe parar), o tempo some em 400ms e o texto fica.
+- **Altura fixa:** 11.5rem (506px na tela de 1080x1920): duas linhas no maior tamanho e a contagem. O conteúdo fica no topo e o cartão abraça o conteúdo; a altura entra no contorno do arrasto e no aviso de sobreposição. O valor está em `overlay.css` (`--ov-headline-h`) e em `HEADLINE_HEIGHT_PX` (`src/overlay/placement.ts`); mude os dois juntos. Um teste compara os dois.
+- **Movimento contínuo (pedido do usuário):** enquanto está na tela, uma onda de luz estreita passa pelas letras, da primeira à última: cada letra vai a 50% de opacidade e volta, 100ms depois da anterior, uma onda a cada 4.4s (`4 x --ms-duration-5`). Só `opacity`, letra a letra em `span` inline, para não perder o kerning.
+- **Entrada e saída:** sobe 1rem e aparece em 1100ms com `--ms-ease-out` (revelação de título grande); a onda começa depois. Sai subindo 0.5rem e some em 400ms, `--ms-ease-in`. A contagem entra subindo 0.5rem em 600ms.
+- **Camadas:** fica abaixo de todas as outras peças (z-index 1, a primeira no canvas), então cupom, selo, aviso e letreiro passam por cima dele.
+- **Movimento reduzido:** sem onda, sem entrada, sem queda dos algarismos; os anéis do fundo ficam parados.
+
+### Tela com fundo da marca
+- **O que é:** uma tela com fundo "Cor da marca" cobre a câmera inteira com o campo cacau (`--ms-color-surface-inverse`), sólido, sem gradiente. É a tela "Em instantes": o texto em destaque no campo, a contagem embaixo, e as peças que estiverem ligadas (cupom, selo, letreiro) com as próprias superfícies por cima.
+- **Detalhe da marca:** atrás do texto em destaque, três círculos concêntricos de 1px (o ornamento que o site põe atrás da terracota), em porcelana a 20%, de 26rem de diâmetro, centrados na linha do texto. Cada um se abre de `scale(.45)` a `scale(1.3)` e some, em 13.2s lineares, um a cada 4.4s: uma onda lenta que nunca para. Só `transform` e `opacity`. Os círculos passam por baixo das outras peças. Com movimento reduzido, ficam parados em três tamanhos.
+- **Sem o texto em destaque,** o campo fica liso.
 
 ### Selo AO VIVO (overlay)
 - **Estrutura:** pílula com uma bolinha e "AO VIVO" (Instrument Sans 600, 11px, caixa alta, +0.06em), com 0.6em entre as duas.
@@ -445,7 +452,7 @@ Instrument Sans 400 com uma palavra em Playfair itálico (ver Typography). `text
 
 ### Moldura da convidada (overlay)
 - **O que é:** a tela dividida da cena "Convidada" do OBS. É uma fonte de navegador à parte (`/overlay/convidada`), por cima do overlay principal e das duas câmeras. Desenha só a linha do meio e o @; não pinta fundo, porque as câmeras são fontes do OBS por baixo.
-- **Linha:** de ponta a ponta, centrada em `splitPx` (padrão 960, de 600 a 1320). Porcelana, espessura de `--ms-space-1 / 2` (5.5px na tela de 1080x1920, 2px no celular, o mesmo fio do cronômetro do aviso), com um contorno cacau-profundo a 40% de 1/22rem. Sozinha, a porcelana some numa parede clara; com o contorno, lê-se sobre parede clara e sobre quarto escuro. Sem terracota: a única superfície terracota do overlay é o cupom.
+- **Linha:** de ponta a ponta, centrada em `splitPx` (padrão 960, de 600 a 1320). Porcelana, espessura de `--ms-space-1 / 2` (5.5px na tela de 1080x1920, 2px no celular, o mesmo fio do cronômetro do aviso), com um contorno cacau-profundo a 40% de 1/22rem. Sozinha, a porcelana some numa parede clara; com o contorno, lê-se sobre parede clara e sobre quarto escuro. Sem terracota: no overlay ela é só acento (o "*Cupom*" da pílula, a bolinha do selo), nunca superfície.
 - **Etiqueta do @:** a mesma pílula do selo AO VIVO (porcelana, texto cacau, raio de 999px, `shadow-on-video`), logo abaixo da linha (`--ms-space-4`), à esquerda, dentro das laterais da plataforma. Instrument Sans 500, 14px, sem caixa alta, porque o @ distingue maiúsculas. O "@" em `--ms-color-ink-muted` e peso 400, o nome em 500. Padding 8px 16px. Nome longo corta com reticências dentro das laterais (até 30 caracteres cabem).
 - **Sem @:** só a linha.
 - **Entrada:** a linha se abre do centro para as pontas (`scaleX` de 0 a 1, 800ms, `--ms-ease-out`); o nome desce 0.5rem até o lugar depois de 400ms, em 600ms. Só `transform` e `opacity`. Roda quando a fonte carrega e quando o @ aparece; trocar o @ não repete a entrada.
@@ -473,6 +480,6 @@ Instrument Sans 400 com uma palavra em Playfair itálico (ver Typography). `text
 - **Don't** usar terracota como texto ou acento sobre cacau (2.9:1).
 - **Don't** usar brasa em texto menor que 20px sobre fundo claro (3.3:1).
 - **Don't** pôr `backdrop-filter`, `filter: blur` ou animação de `top`/`left`/`width` no overlay (A Regra Sem Vidro; OBS só anima bem `transform` e `opacity`).
-- **Don't** deixar fundo opaco ou branco na página do overlay (A Regra do Fundo Transparente).
+- **Don't** deixar fundo opaco ou branco na página do overlay fora da tela com fundo da marca (A Regra do Fundo Transparente).
 - **Don't** repetir o rótulo editorial acima de toda seção; no máximo um a cada três.
 - **Don't** escrever o travessão do rótulo editorial como caractere: é um fio desenhado em CSS.
