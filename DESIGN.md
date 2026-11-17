@@ -208,12 +208,29 @@ components:
     rounded: "{rounded.md}"
     padding: "12px 20px 12px 12px"
     width: "352px"
-  coupon:
+  coupon-cartao:
     backgroundColor: "{colors.terracotta}"
     textColor: "{colors.porcelain}"
-    rounded: "{rounded.md}"
-    padding: "12px 20px"
+    rounded: "{rounded.lg}"
+    padding: "0 32px"
     height: "88px"
+  coupon-etiqueta:
+    backgroundColor: "{colors.cocoa}"
+    textColor: "{colors.porcelain}"
+    rounded: "{rounded.none}"
+    padding: "0 20px"
+    height: "92px"
+  coupon-etiqueta-tag:
+    backgroundColor: "{colors.ember}"
+    textColor: "{colors.cocoa-deep}"
+    rounded: "{rounded.none}"
+    padding: "7px 12px"
+  coupon-pilula:
+    backgroundColor: "{colors.porcelain}"
+    textColor: "{colors.cocoa}"
+    rounded: "{rounded.pill}"
+    padding: "0 32px 0 24px"
+    height: "72px"
   live-badge:
     backgroundColor: "{colors.porcelain}"
     textColor: "{colors.cocoa}"
@@ -401,16 +418,22 @@ Instrument Sans 400 com uma palavra em Playfair itálico (ver Typography). `text
 - **Conteúdo:** só o primeiro nome. Nada de sobrenome, cidade, valor ou número de pedido.
 
 ### Cupom (overlay)
-- **Lugar:** encostado em cima da área dos comentários da plataforma marcada no painel, alinhado à direita, dentro das laterais. Os comentários correm alinhados à esquerda, então o fim da linha é o canto mais livre. A folga acima dos comentários vem do painel (padrão 24px na tela de 1080x1920).
-- **Estrutura:** o rótulo "Cupom" (Instrument Sans 500, 11px, +0.04em) seguido de um fio tracejado de 1px que ocupa o resto da linha, como o picote de um cupom; embaixo, o código em caixa alta (Instrument Sans 500, 26px, +0.06em); e, se houver, a frase curta (14px) numa linha só, cortada com reticências.
-- **Superfície:** terracota com texto porcelana (4.9:1), raio de 16px, padding 12px 20px, `shadow-on-video`. É a única superfície terracota do overlay (A Regra da Terracota Única): o momento de venda. Sobre terracota, porcelana a 70% cai para 3.2:1, então não há texto secundário: a hierarquia vem do tamanho e do espaço, e só o fio recua (55% de opacidade).
-- **Altura fixa:** 5.5rem (88px no celular, 242px na tela de 1080x1920), com ou sem frase, porque o painel posiciona o cupom pelo pé. O valor está em `overlay.css` (`--ov-coupon-h`) e em `COUPON_HEIGHT_PX` (`src/overlay/placement.ts`); mude os dois juntos.
-- **Código longo:** até 12 caracteres em 26px, de 13 a 16 em 20px, de 17 a 20 em 16px. Assim os 20 caracteres permitidos cabem numa linha dentro das laterais.
-- **Largura:** a do conteúdo, de 160px até a largura livre entre as laterais.
-- **Entrada:** 600ms, `--ms-ease-out`, sobe de `translateY(1rem) scale(.98)` com opacidade 0; o texto chega logo depois, como no aviso. **Saída:** 400ms, `--ms-ease-in`, desce 0.5rem e some. Só `transform` e `opacity`.
-- **Destaque:** a cada 8s, a faixa de luz inclinada do botão (porcelana a 16%) atravessa o cupom em 1100ms com `--ms-ease-sweep`. Chama o olho de volta para o código sem nada piscar. Só `transform`.
+- **Lugar:** posição livre, arrastada na prévia do painel, separada para cada overlay (principal e convidada). `x` é o centro e `y` o topo; a largura nunca passa de `2 × min(x, 1080 − x)`, para não sair da tela.
+- **Conteúdo:** o mesmo nos três estilos: o rótulo "Cupom", o código em caixa alta e, se houver, a frase curta numa linha só, cortada com reticências. O que a equipe digitou em "Ao vivo agora". O cupom de exemplo ("CUPOM10") existe só na prévia do painel e nunca vai ao ar.
+- **Três estilos,** escolhidos em "Estilo do cupom" no painel, um por overlay. Todos têm superfície sólida (nada de vidro, A Regra Sem Vidro), `shadow-on-video` e terracota só no cupom (A Regra da Terracota Única). O cupom antigo, em forma de ingresso com picote, saiu.
+  - **Cartão (1):** cartão terracota com texto porcelana (4.9:1), raio de 20px, tudo centralizado. O rótulo é o rótulo editorial centralizado: um fio de 24x1px de cada lado, a 55% de opacidade, 12px de vão. Atrás, dois círculos concêntricos de 1px em porcelana a 28% (o ornamento que o site põe atrás da terracota), da largura do cartão e de 86% dela: dentro do cartão só aparecem as pontas, como dois arcos que abraçam o código, longe do texto. Sobre terracota não há texto secundário (porcelana a 70% cai para 3.2:1): a hierarquia vem do tamanho.
+  - **Etiqueta (2):** a tag de produto do catálogo, de canto vivo. Um bloco cacau com o código em porcelana (Instrument Sans 600) e a frase em porcelana 70 (7.7:1); em cima, encostada à esquerda, a tag "CUPOM" em brasa com texto cacau profundo (5.1:1), Instrument Sans 600 11px, caixa alta, +0.06em (A Regra da Brasa no Escuro, pelos papéis de `.ms-on-dark`).
+  - **Pílula (3):** a pílula da marca (999px), porcelana com texto cacau, como o aviso de compra. Lê-se como uma frase: "*Cupom*" em Playfair itálico 20px, em terracota (4.9:1), e o código na mesma linha de base, como o "**Mariana** *comprou*" do aviso; a frase embaixo, em cacau 70.
+- **Altura fixa por estilo,** com ou sem frase, porque o painel calcula contornos e avisos de sobreposição com ela: Cartão 5.5rem (242px na tela de 1080x1920), Etiqueta 5.75rem (253px), Pílula 4.5rem (198px). O valor está em `overlay.css` (`--ov-coupon-h` em `.ov-coupon[data-style]`) e em `couponHeightPx` (`src/overlay/placement.ts`); mude os dois juntos. Um teste compara os dois.
+- **Código longo:** até 12 caracteres em 26px, de 13 a 16 em 20px, de 17 a 20 em 16px, nos três estilos. Assim 20 caracteres de código e 40 de frase cabem numa linha no centro da tela.
+- **Largura:** a do conteúdo, de no mínimo 160px até a largura máxima da posição.
+- **Entrada e saída (só `transform` e `opacity`):**
+  - **Cartão:** sobe de `translateY(1rem) scale(.96)` em 600ms, `--ms-ease-out`; os arcos se abrem de `scale(.55)` em 800ms, como uma onda, e o texto chega logo depois. Sai descendo 0.5rem em 400ms, `--ms-ease-in`.
+  - **Etiqueta:** o bloco entra da esquerda (1.5rem) em 600ms; depois de 300ms a tag sobe de trás dele. Na saída a tag desce de volta para trás do bloco (200ms) e o bloco segue 1rem para a direita e some (400ms).
+  - **Pílula:** cresce do próprio centro, de `scale(.82)`, em 600ms com `--ms-ease-out`; o texto chega da esquerda (0.5rem) logo depois. Sai encolhendo para `scale(.9)` em 400ms, `--ms-ease-in`.
+  - Trocar o estilo no painel monta a peça de novo, então a prévia mostra a entrada do estilo escolhido.
+- **Destaque:** a cada 8s, a faixa de luz inclinada do botão (14% da cor do texto da superfície) atravessa o cupom em 1100ms com `--ms-ease-sweep`, nos três estilos. Chama o olho de volta para o código sem nada piscar. Só `transform`.
 - **Movimento reduzido:** sem entrada, sem saída animada e sem faixa de luz.
-- **Conteúdo:** o que a equipe digitou em "Ao vivo agora", com o código em maiúsculas. O cupom de exemplo ("CUPOM10") existe só na prévia do painel e nunca vai ao ar.
 
 ### Selo AO VIVO (overlay)
 - **Estrutura:** pílula com uma bolinha e "AO VIVO" (Instrument Sans 600, 11px, caixa alta, +0.06em), com 0.6em entre as duas.
