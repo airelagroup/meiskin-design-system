@@ -14,6 +14,18 @@ colors:
   olive: "#52572e"
   sale-green: "#049049"
   campaign-black: "#000000"
+  chart-1: "#b34a2e"
+  chart-2: "#2695ac"
+  chart-3: "#784d96"
+  chart-4: "#a27825"
+  chart-5: "#8e2f63"
+  chart-6: "#3f9b65"
+  chart-7: "#3e529a"
+  chart-8: "#78822b"
+  status-positive: "#1f7a45"
+  status-negative: "#b3261e"
+  status-warning: "#8a5a00"
+  status-info: "#2b5d8a"
   cocoa-70: "#6e5e5d"
   cocoa-10: "#e6dfdb"
   porcelain-70: "#beb4b1"
@@ -470,6 +482,39 @@ Instrument Sans 400 com uma palavra em Playfair itálico (ver Typography). `text
 - **Movimento reduzido:** sem animação.
 - **Conteúdo:** o @ que a equipe digitou em "Ao vivo agora". O @ de exemplo ("convidada") existe só na prévia do painel e nunca vai ao ar.
 - **Medidas das câmeras:** o painel mostra posição e tamanho de cada metade (0, 0 e 1080 × N; 0, N e 1080 × 1920 − N) e quantos pixels cada uma mantém livres da interface da plataforma (a de cima perde o topo coberto, a de baixo perde os comentários).
+
+## Painel
+
+Tokens do painel de dados (seção 10 de `tokens.css`), acrescentados em 13/12/2026. O painel segue a cara das LPs: porcelana no fundo, cartões brancos, cacau no texto, Playfair itálico só no título da página, terracota uma vez por tela (o número principal ou a ação principal).
+
+### Séries de gráfico
+
+Oito cores numa ordem fixa, ancoradas na terracota: terracota, petróleo, ameixa, ocre, amora, verde, índigo, oliva (`--ms-chart-1` a `--ms-chart-8`). A série 1 é sempre a mais importante do gráfico.
+
+- A ordem é o que garante a leitura por quem tem daltonismo: nunca reordenar, nunca pular, nunca gerar uma nona cor. Da nona série em diante, agrupar em "Outros".
+- Em dispersão, mapa e pequenos múltiplos (onde qualquer cor fica ao lado de qualquer outra), usar só as três primeiras.
+- Validação (método de dataviz, OKLab ΔE×100, simulação Machado 2009): no claro, pior par vizinho com daltonismo 12,2 e com visão normal 20,2, todas acima de 3:1 sobre porcelana; no escuro, 12,9 e 22,4, todas acima de 3:1 sobre cacau.
+- Texto nunca usa a cor da série: valores, rótulos e legendas ficam em `--ms-color-ink` e `--ms-color-ink-muted`.
+- `.ms-on-dark` troca as oito para a versão do escuro.
+
+### Status
+
+Positivo (verde), negativo (vermelho), atenção (âmbar) e informação (azul): `--ms-color-positive`, `-negative`, `-warning`, `-info`, com `-soft` para fundo de selo e cartão e `--ms-color-on-*` para texto sobre a cor cheia. Todos passam de 4,5:1 como texto, no claro e no escuro.
+
+- Significado reservado: nunca usar status como cor de série.
+- Sempre com seta (▲▼) ou ícone e um rótulo, nunca só a cor.
+- A direção depende da métrica: CAC subindo é negativo, receita subindo é positivo.
+- Atenção marca dado estimado ou atrasado ("Margem estimada", fonte atrasada). Informação marca "Dados simulados".
+
+### Números e carregamento
+
+- `--ms-font-numeric: tabular-nums` em tabelas, cartões de KPI e eixos (utilitário `tabular` no Tailwind).
+- Esqueleto de carregamento em `--ms-skeleton` (o tom forte de cacau), com brilho `--ms-skeleton-shine`, desligado com movimento reduzido. O esqueleto tem o mesmo tamanho do conteúdo final.
+
+### Tailwind e shadcn
+
+- `tailwind.css` transforma os papéis em utilitários (`bg-surface`, `text-ink`, `text-ink-muted`, `bg-brand`, `text-positive`, `bg-negative-soft`, `fill-chart-3`, `font-serif`, `rounded-ms-md`, `shadow-ms-sm`, `tabular`). O acento da marca se chama `brand` para não colidir com o `accent` do shadcn.
+- `shadcn.css` aponta as variáveis do shadcn para os papéis: `--primary` é o botão cacau, `--secondary` é o linho, `--muted` e `--accent` são os tons de cacau, `--destructive` é o negativo, `--chart-1…8` são as séries. É a única fonte de cor dos componentes shadcn.
 
 ## Do's and Don'ts
 

@@ -793,6 +793,55 @@
       </div>
     </section>
 
+    <!-- ===================== PAINEL ===================== -->
+    <section class="section" id="painel" aria-labelledby="painel-titulo">
+      <div class="container">
+        <div class="section__head">
+          <h2 class="section__title" id="painel-titulo">Painel</h2>
+          <p class="section__lead">Cores de gráfico e de status para o painel. A ordem das séries é fixa e nunca se repete num mesmo gráfico; o status sempre vem com seta ou ícone e um rótulo.</p>
+        </div>
+
+        <h3 class="subhead">Séries de gráfico, nesta ordem</h3>
+        <div class="strip" role="img" aria-label="Oito cores de série sobre porcelana: terracota, petróleo, ameixa, ocre, amora, verde, índigo, oliva">
+          <span style="flex: 1; background: var(--ms-chart-1); color: #faf4f0;">1</span>
+          <span style="flex: 1; background: var(--ms-chart-2); color: #faf4f0;">2</span>
+          <span style="flex: 1; background: var(--ms-chart-3); color: #faf4f0;">3</span>
+          <span style="flex: 1; background: var(--ms-chart-4); color: #faf4f0;">4</span>
+          <span style="flex: 1; background: var(--ms-chart-5); color: #faf4f0;">5</span>
+          <span style="flex: 1; background: var(--ms-chart-6); color: #faf4f0;">6</span>
+          <span style="flex: 1; background: var(--ms-chart-7); color: #faf4f0;">7</span>
+          <span style="flex: 1; background: var(--ms-chart-8); color: #faf4f0;">8</span>
+        </div>
+        <div class="ms-on-dark" style="background: var(--ms-color-surface); padding: var(--ms-space-4); border-radius: var(--ms-radius-md); margin-top: var(--ms-space-4);">
+          <div class="strip" role="img" aria-label="As mesmas oito séries ajustadas para fundo cacau">
+            <span style="flex: 1; background: var(--ms-chart-1); color: #230f0f;">1</span>
+            <span style="flex: 1; background: var(--ms-chart-2); color: #230f0f;">2</span>
+            <span style="flex: 1; background: var(--ms-chart-3); color: #230f0f;">3</span>
+            <span style="flex: 1; background: var(--ms-chart-4); color: #230f0f;">4</span>
+            <span style="flex: 1; background: var(--ms-chart-5); color: #230f0f;">5</span>
+            <span style="flex: 1; background: var(--ms-chart-6); color: #230f0f;">6</span>
+            <span style="flex: 1; background: var(--ms-chart-7); color: #230f0f;">7</span>
+            <span style="flex: 1; background: var(--ms-chart-8); color: #230f0f;">8</span>
+          </div>
+        </div>
+        <p class="note strip-caption">Validadas com o método de dataviz (daltonismo simulado, contraste e distância entre vizinhas), no claro e no escuro. Em dispersão e mapa, use só as três primeiras.</p>
+
+        <h3 class="subhead" style="margin-top: var(--ms-space-10);">Status</h3>
+        <ul class="swatches">
+          <li class="swatch"><span class="swatch__chip" style="background: var(--ms-color-positive)"></span><div><p class="swatch__name">Positivo <span class="swatch__hex">#1f7a45</span></p><p class="swatch__role">▲ melhorou. 4.9:1 sobre porcelana. No escuro, #5fc28a.</p><p class="swatch__token mono">--ms-color-positive · -soft · --ms-color-on-positive</p></div></li>
+          <li class="swatch"><span class="swatch__chip" style="background: var(--ms-color-negative)"></span><div><p class="swatch__name">Negativo <span class="swatch__hex">#b3261e</span></p><p class="swatch__role">▼ piorou, erro, abaixo do equilíbrio. 6.0:1. No escuro, #f08a75.</p><p class="swatch__token mono">--ms-color-negative · -soft · --ms-color-on-negative</p></div></li>
+          <li class="swatch"><span class="swatch__chip" style="background: var(--ms-color-warning)"></span><div><p class="swatch__name">Atenção <span class="swatch__hex">#8a5a00</span></p><p class="swatch__role">Dado atrasado, estimado ou perto do limite. 5.4:1. No escuro, #e6b452.</p><p class="swatch__token mono">--ms-color-warning · -soft · --ms-color-on-warning</p></div></li>
+          <li class="swatch"><span class="swatch__chip" style="background: var(--ms-color-info)"></span><div><p class="swatch__name">Informação <span class="swatch__hex">#2b5d8a</span></p><p class="swatch__role">Dados simulados, nota neutra. 6.4:1. No escuro, #7fb2e5.</p><p class="swatch__token mono">--ms-color-info · -soft · --ms-color-on-info</p></div></li>
+        </ul>
+        <p style="display: flex; flex-wrap: wrap; gap: var(--ms-space-2); margin-top: var(--ms-space-5); font-size: var(--ms-text-sm); font-variant-numeric: var(--ms-font-numeric);">
+          <span style="background: var(--ms-color-positive-soft); color: var(--ms-color-positive); padding: 0.2rem 0.6rem; border-radius: var(--ms-radius-pill);">▲ 4,0%</span>
+          <span style="background: var(--ms-color-negative-soft); color: var(--ms-color-negative); padding: 0.2rem 0.6rem; border-radius: var(--ms-radius-pill);">▼ 2,5%</span>
+          <span style="background: var(--ms-color-warning-soft); color: var(--ms-color-warning); padding: 0.2rem 0.6rem; border-radius: var(--ms-radius-pill);">Margem estimada</span>
+          <span style="background: var(--ms-color-info-soft); color: var(--ms-color-info); padding: 0.2rem 0.6rem; border-radius: var(--ms-radius-pill);">Dados simulados</span>
+        </p>
+      </div>
+    </section>
+
     <!-- ===================== TIPOGRAFIA ===================== -->
     <section class="section" id="tipografia" aria-labelledby="tipo-titulo">
       <div class="container">

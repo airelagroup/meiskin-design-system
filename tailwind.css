@@ -1,0 +1,104 @@
+/*
+ * Meiskin Design System · tailwind.css
+ *
+ * Tailwind CSS 4 theme: turns the --ms-* roles into utilities. Import it after
+ * `@import "tailwindcss"` and after fonts.css and tokens.css:
+ *
+ *   @import "tailwindcss";
+ *   @import "@meiskin/design-system/fonts.css";
+ *   @import "@meiskin/design-system/tokens.css";
+ *   @import "@meiskin/design-system/tailwind.css";
+ *
+ * `inline` keeps the var() reference in each utility, so `.ms-on-dark` and
+ * `.dark` remap every utility at runtime.
+ *
+ * Utilities: bg-surface, bg-surface-raised, bg-surface-alt, text-ink,
+ * text-ink-muted, bg-brand, text-positive, bg-negative-soft, fill-chart-3,
+ * font-serif, rounded-ms-md, shadow-ms-sm, ease-ms-out, …
+ */
+
+@theme inline {
+  /* Surfaces and ink */
+  --color-surface: var(--ms-color-surface);
+  --color-surface-raised: var(--ms-color-surface-raised);
+  --color-surface-alt: var(--ms-color-surface-alt);
+  --color-surface-inverse: var(--ms-color-surface-inverse);
+  --color-tint: var(--ms-color-tint);
+  --color-tint-strong: var(--ms-color-tint-strong);
+  --color-ink: var(--ms-color-ink);
+  --color-ink-muted: var(--ms-color-ink-muted);
+  --color-ink-inverse: var(--ms-color-ink-inverse);
+  --color-line: var(--ms-color-border);
+  --color-line-strong: var(--ms-color-border-strong);
+
+  /* Brand accent (named "brand" so it never collides with shadcn's "accent") */
+  --color-brand: var(--ms-color-accent);
+  --color-brand-strong: var(--ms-color-accent-strong);
+  --color-on-brand: var(--ms-color-on-accent);
+  --color-promo: var(--ms-color-promo);
+  --color-sale: var(--ms-color-sale);
+  --color-on-sale: var(--ms-color-on-sale);
+
+  /* Status: always with an icon or arrow plus a label */
+  --color-positive: var(--ms-color-positive);
+  --color-negative: var(--ms-color-negative);
+  --color-warning: var(--ms-color-warning);
+  --color-info: var(--ms-color-info);
+  --color-on-positive: var(--ms-color-on-positive);
+  --color-on-negative: var(--ms-color-on-negative);
+  --color-on-warning: var(--ms-color-on-warning);
+  --color-on-info: var(--ms-color-on-info);
+  --color-positive-soft: var(--ms-color-positive-soft);
+  --color-negative-soft: var(--ms-color-negative-soft);
+  --color-warning-soft: var(--ms-color-warning-soft);
+  --color-info-soft: var(--ms-color-info-soft);
+
+  /* Chart series, fixed order */
+  --color-chart-1: var(--ms-chart-1);
+  --color-chart-2: var(--ms-chart-2);
+  --color-chart-3: var(--ms-chart-3);
+  --color-chart-4: var(--ms-chart-4);
+  --color-chart-5: var(--ms-chart-5);
+  --color-chart-6: var(--ms-chart-6);
+  --color-chart-7: var(--ms-chart-7);
+  --color-chart-8: var(--ms-chart-8);
+
+  --color-skeleton: var(--ms-skeleton);
+
+  /* Type */
+  --font-sans: var(--ms-font-sans);
+  --font-serif: var(--ms-font-serif);
+  --text-ms-2xs: var(--ms-text-2xs);
+  --text-ms-xs: var(--ms-text-xs);
+  --text-ms-sm: var(--ms-text-sm);
+  --text-ms-base: var(--ms-text-base);
+  --text-ms-md: var(--ms-text-md);
+  --text-ms-lg: var(--ms-text-lg);
+  --text-ms-xl: var(--ms-text-xl);
+  --text-ms-h4: var(--ms-text-h4);
+  --text-ms-h3: var(--ms-text-h3);
+  --tracking-ms-heading: var(--ms-tracking-heading);
+  --tracking-ms-tight: var(--ms-tracking-tight);
+  --tracking-ms-label: var(--ms-tracking-label);
+  --tracking-ms-caps: var(--ms-tracking-caps);
+
+  /* Shape and depth */
+  --radius-ms-xs: var(--ms-radius-xs);
+  --radius-ms-sm: var(--ms-radius-sm);
+  --radius-ms-md: var(--ms-radius-md);
+  --radius-ms-lg: var(--ms-radius-lg);
+  --radius-ms-button: var(--ms-radius-button);
+  --radius-ms-pill: var(--ms-radius-pill);
+  --shadow-ms-xs: var(--ms-shadow-xs);
+  --shadow-ms-sm: var(--ms-shadow-sm);
+  --shadow-ms-md: var(--ms-shadow-md);
+
+  /* Motion */
+  --ease-ms-out: var(--ms-ease-out);
+  --ease-ms-in: var(--ms-ease-in);
+  --ease-ms-standard: var(--ms-ease-standard);
+}
+
+@utility tabular {
+  font-variant-numeric: var(--ms-font-numeric);
+}

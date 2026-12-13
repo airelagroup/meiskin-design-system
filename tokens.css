@@ -224,6 +224,81 @@
      html { font-size: var(--ms-broadcast-root-size) } faz 1rem do sistema
      aparecer na tela do celular com o mesmo tamanho que tem no site. */
   --ms-broadcast-root-size: 275%;
+
+  /* ------------------------------------------------------------------
+   * 10. Painel (dashboard)
+   *
+   * Categorical chart palette: 8 hues anchored on terracotta, assigned in
+   * this fixed order and never cycled. Validated with the dataviz method
+   * (OKLab ΔE×100, Machado 2009 CVD simulation, 13/12/2026):
+   *   light on porcelain: worst adjacent CVD ΔE 12.2, normal-vision 20.2,
+   *   all 8 >= 3:1; first 3 slots pass all-pairs (CVD 12.2).
+   *   dark on cocoa: worst adjacent CVD ΔE 12.9, normal-vision 22.4,
+   *   all 8 >= 3:1; first 3 slots pass all-pairs (CVD 14.3).
+   * Text never wears a series color: values and labels stay in ink roles.
+   * ------------------------------------------------------------------ */
+  --ms-chart-1: #b34a2e;  /* terracota (marca) */
+  --ms-chart-2: #2695ac;  /* petróleo */
+  --ms-chart-3: #784d96;  /* ameixa */
+  --ms-chart-4: #a27825;  /* ocre */
+  --ms-chart-5: #8e2f63;  /* amora */
+  --ms-chart-6: #3f9b65;  /* verde */
+  --ms-chart-7: #3e529a;  /* índigo */
+  --ms-chart-8: #78822b;  /* oliva (mais saturada que a da marca, para passar o piso de croma) */
+
+  --ms-on-dark-chart-1: #e4734f;
+  --ms-on-dark-chart-2: #35afc9;
+  --ms-on-dark-chart-3: #8d5ab1;
+  --ms-on-dark-chart-4: #c5953b;
+  --ms-on-dark-chart-5: #ab517f;
+  --ms-on-dark-chart-6: #53ae77;
+  --ms-on-dark-chart-7: #596fbb;
+  --ms-on-dark-chart-8: #737c24;
+
+  /* Status: reserved meaning, always with an icon or arrow plus a label,
+     never color alone. Text-safe (>= 4.5:1) on porcelain and on cocoa. */
+  --ms-palette-status-green: #1f7a45;    /* 4.9:1 on porcelain */
+  --ms-palette-status-red: #b3261e;      /* 6.0:1 */
+  --ms-palette-status-amber: #8a5a00;    /* 5.4:1 */
+  --ms-palette-status-blue: #2b5d8a;     /* 6.4:1 */
+  --ms-palette-status-green-light: #5fc28a;  /* 7.1:1 on cocoa */
+  --ms-palette-status-red-light: #f08a75;    /* 6.4:1 */
+  --ms-palette-status-amber-light: #e6b452;  /* 8.2:1 */
+  --ms-palette-status-blue-light: #7fb2e5;   /* 7.0:1 */
+
+  --ms-color-positive: var(--ms-palette-status-green);
+  --ms-color-negative: var(--ms-palette-status-red);
+  --ms-color-warning: var(--ms-palette-status-amber);
+  --ms-color-info: var(--ms-palette-status-blue);
+  --ms-color-on-positive: var(--ms-palette-white);
+  --ms-color-on-negative: var(--ms-palette-white);
+  --ms-color-on-warning: var(--ms-palette-white);
+  --ms-color-on-info: var(--ms-palette-white);
+  /* Soft fills for badges and alert cards (text on them stays in the status color). */
+  --ms-color-positive-soft: rgb(31 122 69 / 0.1);
+  --ms-color-negative-soft: rgb(179 38 30 / 0.08);
+  --ms-color-warning-soft: rgb(138 90 0 / 0.1);
+  --ms-color-info-soft: rgb(43 93 138 / 0.09);
+
+  --ms-on-dark-positive: var(--ms-palette-status-green-light);
+  --ms-on-dark-negative: var(--ms-palette-status-red-light);
+  --ms-on-dark-warning: var(--ms-palette-status-amber-light);
+  --ms-on-dark-info: var(--ms-palette-status-blue-light);
+  --ms-on-dark-on-positive: var(--ms-palette-cocoa-deep);
+  --ms-on-dark-on-negative: var(--ms-palette-cocoa-deep);
+  --ms-on-dark-on-warning: var(--ms-palette-cocoa-deep);
+  --ms-on-dark-on-info: var(--ms-palette-cocoa-deep);
+  --ms-on-dark-positive-soft: rgb(95 194 138 / 0.14);
+  --ms-on-dark-negative-soft: rgb(240 138 117 / 0.14);
+  --ms-on-dark-warning-soft: rgb(230 180 82 / 0.14);
+  --ms-on-dark-info-soft: rgb(127 178 229 / 0.14);
+
+  /* Skeleton (loading placeholders): the tint roles, so they follow on-dark. */
+  --ms-skeleton: var(--ms-color-tint-strong);
+  --ms-skeleton-shine: rgb(255 255 255 / 0.45);
+
+  /* Numbers line up in tables and KPI cards. */
+  --ms-font-numeric: tabular-nums;
 }
 
 @media screen and (min-width: 700px) {
@@ -266,4 +341,25 @@
   --ms-color-button: var(--ms-on-dark-button);
   --ms-color-on-button: var(--ms-on-dark-on-button);
   --ms-color-focus: var(--ms-on-dark-focus);
+  --ms-chart-1: var(--ms-on-dark-chart-1);
+  --ms-chart-2: var(--ms-on-dark-chart-2);
+  --ms-chart-3: var(--ms-on-dark-chart-3);
+  --ms-chart-4: var(--ms-on-dark-chart-4);
+  --ms-chart-5: var(--ms-on-dark-chart-5);
+  --ms-chart-6: var(--ms-on-dark-chart-6);
+  --ms-chart-7: var(--ms-on-dark-chart-7);
+  --ms-chart-8: var(--ms-on-dark-chart-8);
+  --ms-color-positive: var(--ms-on-dark-positive);
+  --ms-color-negative: var(--ms-on-dark-negative);
+  --ms-color-warning: var(--ms-on-dark-warning);
+  --ms-color-info: var(--ms-on-dark-info);
+  --ms-color-on-positive: var(--ms-on-dark-on-positive);
+  --ms-color-on-negative: var(--ms-on-dark-on-negative);
+  --ms-color-on-warning: var(--ms-on-dark-on-warning);
+  --ms-color-on-info: var(--ms-on-dark-on-info);
+  --ms-color-positive-soft: var(--ms-on-dark-positive-soft);
+  --ms-color-negative-soft: var(--ms-on-dark-negative-soft);
+  --ms-color-warning-soft: var(--ms-on-dark-warning-soft);
+  --ms-color-info-soft: var(--ms-on-dark-info-soft);
+  --ms-skeleton-shine: rgb(250 244 240 / 0.08);
 }
