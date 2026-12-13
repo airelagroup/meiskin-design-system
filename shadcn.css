@@ -1,0 +1,95 @@
+/*
+ * Meiskin Design System · shadcn.css
+ *
+ * The variables shadcn/ui components read, pointed at Meiskin roles. Import it
+ * after tokens.css. Do not paste shadcn's default color values into the app:
+ * this file is the only source, so `shadcn add` components come out in
+ * Meiskin's colors without edits.
+ *
+ * `.dark` uses the on-dark roles directly (cocoa surfaces, porcelain ink, ember
+ * accent). It is bridged for completeness; the dashboard ships light only.
+ */
+
+:root {
+  --radius: var(--ms-radius-sm);
+
+  --background: var(--ms-color-surface);
+  --foreground: var(--ms-color-ink);
+  --card: var(--ms-color-surface-raised);
+  --card-foreground: var(--ms-color-ink);
+  --popover: var(--ms-color-surface-raised);
+  --popover-foreground: var(--ms-color-ink);
+
+  --primary: var(--ms-color-button);
+  --primary-foreground: var(--ms-color-on-button);
+  --secondary: var(--ms-color-surface-alt);
+  --secondary-foreground: var(--ms-color-ink);
+  --muted: var(--ms-color-tint-strong);
+  --muted-foreground: var(--ms-color-ink-muted);
+  --accent: var(--ms-color-tint);
+  --accent-foreground: var(--ms-color-ink);
+  --destructive: var(--ms-color-negative);
+
+  --border: var(--ms-color-border);
+  --input: var(--ms-color-border);
+  --ring: var(--ms-color-focus);
+
+  --chart-1: var(--ms-chart-1);
+  --chart-2: var(--ms-chart-2);
+  --chart-3: var(--ms-chart-3);
+  --chart-4: var(--ms-chart-4);
+  --chart-5: var(--ms-chart-5);
+  --chart-6: var(--ms-chart-6);
+  --chart-7: var(--ms-chart-7);
+  --chart-8: var(--ms-chart-8);
+
+  --sidebar: var(--ms-color-surface);
+  --sidebar-foreground: var(--ms-color-ink);
+  --sidebar-primary: var(--ms-color-button);
+  --sidebar-primary-foreground: var(--ms-color-on-button);
+  --sidebar-accent: var(--ms-color-tint-strong);
+  --sidebar-accent-foreground: var(--ms-color-ink);
+  --sidebar-border: var(--ms-color-border);
+  --sidebar-ring: var(--ms-color-focus);
+}
+
+.dark {
+  --background: var(--ms-on-dark-surface);
+  --foreground: var(--ms-on-dark-ink);
+  --card: var(--ms-on-dark-surface-alt);
+  --card-foreground: var(--ms-on-dark-ink);
+  --popover: var(--ms-on-dark-surface-alt);
+  --popover-foreground: var(--ms-on-dark-ink);
+
+  --primary: var(--ms-on-dark-button);
+  --primary-foreground: var(--ms-on-dark-on-button);
+  --secondary: var(--ms-on-dark-surface-alt);
+  --secondary-foreground: var(--ms-on-dark-ink);
+  --muted: var(--ms-on-dark-tint-strong);
+  --muted-foreground: var(--ms-on-dark-ink-muted);
+  --accent: var(--ms-on-dark-tint);
+  --accent-foreground: var(--ms-on-dark-ink);
+  --destructive: var(--ms-on-dark-negative);
+
+  --border: var(--ms-on-dark-border);
+  --input: var(--ms-on-dark-border);
+  --ring: var(--ms-on-dark-focus);
+
+  --chart-1: var(--ms-on-dark-chart-1);
+  --chart-2: var(--ms-on-dark-chart-2);
+  --chart-3: var(--ms-on-dark-chart-3);
+  --chart-4: var(--ms-on-dark-chart-4);
+  --chart-5: var(--ms-on-dark-chart-5);
+  --chart-6: var(--ms-on-dark-chart-6);
+  --chart-7: var(--ms-on-dark-chart-7);
+  --chart-8: var(--ms-on-dark-chart-8);
+
+  --sidebar: var(--ms-on-dark-surface-alt);
+  --sidebar-foreground: var(--ms-on-dark-ink);
+  --sidebar-primary: var(--ms-on-dark-button);
+  --sidebar-primary-foreground: var(--ms-on-dark-on-button);
+  --sidebar-accent: var(--ms-on-dark-tint-strong);
+  --sidebar-accent-foreground: var(--ms-on-dark-ink);
+  --sidebar-border: var(--ms-on-dark-border);
+  --sidebar-ring: var(--ms-on-dark-focus);
+}

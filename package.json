@@ -1,0 +1,32 @@
+{
+  "name": "@meiskin/design-system",
+  "version": "0.1.0",
+  "description": "Meiskin design tokens, fonts, logos, Tailwind CSS 4 theme and shadcn/ui bridge.",
+  "private": true,
+  "type": "module",
+  "license": "UNLICENSED",
+  "files": [
+    "tokens.css",
+    "fonts.css",
+    "tailwind.css",
+    "shadcn.css",
+    "fonts",
+    "assets/logo-meiskin-black.svg",
+    "assets/logo-meiskin-white.svg",
+    "DESIGN.md"
+  ],
+  "exports": {
+    "./tokens.css": "./tokens.css",
+    "./fonts.css": "./fonts.css",
+    "./tailwind.css": "./tailwind.css",
+    "./shadcn.css": "./shadcn.css",
+    "./assets/*": "./assets/*",
+    "./fonts/*": "./fonts/*"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

@@ -1,0 +1,5 @@
+node_modules/
+.playwright/
+.playwright-mcp/
+*:Zone.Identifier
+.DS_Store
